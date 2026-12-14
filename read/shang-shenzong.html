@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上神宗皇帝书 · 东坡山河</title><meta property="og:image" content="https://bigbirdren2026.github.io/dongpo-shanhe/assets/scrolls/moon.png"><meta name="description" content="沿着苏轼的二十七程行迹，读一百篇诗词文章。从眉州、黄州到海南，在山川之间看东坡一生。"><meta property="og:title" content="上神宗皇帝书 · 东坡山河"><meta property="og:description" content="沿着苏轼的二十七程行迹，读一百篇诗词文章。从眉州、黄州到海南，在山川之间看东坡一生。"><meta property="og:site_name" content="东坡山河"><link rel="icon" href="data:,"><style>:root{
+  --ink:#103f41;--muted:#596b61;--paper:#faf6e9;--line:#d9d7c9;--red:#aa3827;
+  --song:"Songti SC","STSong","SimSun",serif;--kai:"Kaiti SC","STKaiti","KaiTi",var(--song);
+  --reading-size:21px;color:var(--ink);background:var(--paper);font:16px/1.85 "Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd,blockquote{margin:0}
+[hidden]{display:none!important}
+::selection{background:#e3ca98;color:#202e27}
+a,button,select{color:inherit;cursor:pointer;touch-action:manipulation}
+a{text-decoration:none}
+button,input,select{border:0;background:none;padding:0;font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+a:hover,button:hover{color:var(--red)}
+h1,h2,h3{font-family:var(--song);line-height:1.45;text-wrap:balance}
+.topbar,.brand,.topbar nav,.topbar nav a,.foot,.collection,.filters,.genres,.search-box,.location,.turn,.font-tools,dialog header{display:flex;align-items:center}
+.topbar,.foot{justify-content:space-between;padding:0 clamp(20px,4vw,85px);font-size:14px}
+.topbar{height:76px;background:linear-gradient(110deg,#0a3437,#1b5651,#0a3639);border-bottom:3px double #debc72;color:#fff6dc}
+.brand{font:600 clamp(29px,2.3vw,38px)/1 var(--kai);letter-spacing:.11em;gap:13px}
+.seal{writing-mode:vertical-rl;font:700 18px/1 var(--kai);background:var(--red);color:var(--paper);padding:3px 4px 2px;letter-spacing:.07em;border-radius:3px 5px 3px 6px;box-shadow:0 0 0 1px var(--paper),0 0 0 2px var(--red);transform:rotate(-2deg)}
+.topbar nav{gap:28px}
+.topbar nav a,.location button{gap:8px}
+.topbar nav a:last-child,.topbar a:hover{color:#f5daa1}
+.foot{border-top:1px solid var(--line);padding-block:22px;color:var(--muted);font-size:12px;flex-wrap:wrap;gap:4px}
+.library,.reader{width:min(1180px,90%);margin:32px auto 84px}
+.painting{position:relative;isolation:isolate;overflow:hidden;height:clamp(318px,26vw,385px);background:#dfc397;border-block:1px solid #b09c77;color:#24392f}
+.painting img,.painting:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 54%;z-index:-2}
+.painting:before{content:"";background:linear-gradient(90deg,#f9ebcc 0%,#f9ebccbd 31%,transparent 65%);z-index:-1}
+.feature{position:absolute;left:6%;top:50%;transform:translateY(-50%);max-width:45%}
+.feature small,.pair-note small{color:#8b3626;font:600 13px/1.6 var(--song);letter-spacing:.18em}
+.feature h1{font:normal clamp(44px,4vw,64px)/1.36 var(--kai);letter-spacing:.09em;margin:8px 0}
+.feature p{font:clamp(19px,1.65vw,24px)/1.7 var(--kai);text-wrap:balance}
+.feature a{display:inline-block;margin-top:20px;padding:7px 20px;background:var(--red);color:var(--paper);font-size:14px;letter-spacing:.1em}
+.feature a:hover{background:var(--ink)}
+.turn{position:absolute;bottom:20px;right:26px;background:#fbf3dcf2;font:14px Georgia,serif;gap:6px}
+ #theme-select{height:40px;margin:0 6px 0 12px;font:600 16px var(--song);color:var(--red)}
+.turn button{height:40px;width:42px;font:18px Arial}
+.collection{gap:16px;margin:38px 0 14px}
+.collection h2{font-size:31px;letter-spacing:.06em}
+#result-count{font-size:13px;color:var(--muted)}
+.search-box{margin-left:auto;border-bottom:1px solid #87968b;gap:10px;width:min(330px,40%);color:var(--muted)}
+.search-box input{width:100%;min-width:0;padding:8px 0;font-size:15px}
+.filters{border-bottom:1px solid #afb8aa;justify-content:space-between;font-size:14px}
+.genres{gap:26px}
+.genres button{height:48px;min-width:35px;border-bottom:3px solid transparent}
+.genres button[aria-pressed=true]{color:var(--red);border-color:var(--red);font-weight:600}
+#place-filter{padding:8px 4px;max-width:140px}
+#place-filter option{background:var(--paper)}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%}
+.work{position:relative;padding:26px 24px 26px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.work small,.meta,.location,.parallel small{color:var(--muted);font-size:13px}
+.work b,.meta b{font:600 14px var(--song);color:var(--red);margin-right:14px;padding-right:14px;border-right:1px solid #c6b8a1}
+.work a{font:600 22px/1.55 var(--song);display:block;margin:8px 0}
+.work a:after{content:"";position:absolute;inset:0}
+.work:after{content:"↗";position:absolute;top:32px;right:3px;color:var(--muted);pointer-events:none}
+.work:hover:after{color:var(--red)}
+.work:hover{background:linear-gradient(90deg,transparent,#eee5cc70);border-color:#b2935b}
+.excerpt{font:18px/1.8 var(--kai);color:#455e55}
+mark{color:#762917;background:#e9d4ac}
+#empty{padding:40px 0;text-align:center}
+#reset,.further b,.location a,.pair-note button,.compare-content a,#source a{color:var(--red);text-decoration:underline;text-underline-offset:5px}
+.reader{width:min(1000px,89%);margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:9%}
+.article{min-width:0}
+.article h1{font:600 clamp(33px,3.3vw,48px)/1.45 var(--kai);margin:14px 0 18px}
+.article h1 .suffix{display:inline-block;font:normal .59em var(--song);color:var(--muted)}
+.location{gap:18px;flex-wrap:wrap}
+.location button{display:inline-flex;align-items:center;color:var(--ink);text-align:left}
+.location button svg{flex-shrink:0}
+.location button:hover{color:var(--red)}
+.article section{border-top:1px solid var(--line);margin-top:30px;padding-top:26px;scroll-margin-top:20px;line-height:2.05}
+.article h2:before{content:"";display:inline-block;width:.34em;height:.34em;transform:rotate(45deg);background:var(--red);margin:0 .65em .22em .06em}
+.article h2{font-size:23px;letter-spacing:.06em;margin-bottom:16px}
+.article h2 small{font:13px sans-serif;color:var(--muted);letter-spacing:0;margin-left:14px}
+.original{font:var(--reading-size)/2.05 var(--song);color:#132d29;letter-spacing:.026em}
+.short-lines .original{border-block:1px solid #c7b78960;padding:1em clamp(12px,2vw,32px);background:linear-gradient(105deg,#f4ebd5,#f6f1e2)}
+.article:not(.short-lines) .original p:not(.preface){text-indent:2em}
+.original #gloss{letter-spacing:normal;text-indent:0}
+.article:not(.short-lines) .original #gloss p{text-indent:0}
+.original p,.parallel p,blockquote{white-space:pre-line}
+.guide{padding:12px 18px;background:#eeebdc;font-size:14px;margin-bottom:18px}
+.guide summary{color:var(--red);cursor:pointer}
+.guide nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:6px}
+.guide nav a{text-decoration:underline;text-underline-offset:4px}
+.original p:target{background:#e4cc9233}
+.original p{scroll-margin-top:28px;margin-bottom:.48em;text-wrap:pretty}
+.short-lines .original p:not(.preface) .phrase{display:inline-block;max-width:100%}
+.original .preface{font:0.86em/1.9 var(--kai);color:#536156;margin-bottom:1em}
+.verse{cursor:pointer;scroll-margin-top:12vh;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.verse:hover{background:#e3e9dd}
+.verse[aria-expanded=true]{background:#f2e1c8;color:#8b3527}
+#gloss,.pair-note{background:#ebece0;border-left:2px solid #6e887a;margin:22px 0;padding:20px 24px;color:#324d43;font:15px/1.95 "Microsoft YaHei","PingFang SC",sans-serif}
+#gloss{position:relative;padding-right:42px}
+#gloss button{position:absolute;right:4px;top:4px;font:22px Arial;width:38px;height:38px}
+#gloss p{margin:0}
+#gloss dl{margin-top:12px}
+#gloss dt,#gloss dd{display:inline;padding-right:8px;font-size:14px}
+.pair-note{margin:32px 0;padding:24px 28px;border-left-color:#b06a46;background:#eee8d8}
+.pair-note p{font:19px/1.8 var(--kai);margin:9px 0}
+.pair-note button{font-size:14px;text-align:left}
+.article dt{font-weight:600;margin-top:22px;color:var(--ink)}
+.article dd{color:#47594f}
+.article rt{font-size:12px;color:var(--muted);font-weight:400}
+.analysis-part{margin:20px 0 30px}
+.analysis-part blockquote{font:20px/1.85 var(--kai);padding-left:18px;border-left:2px solid #a39772;margin-bottom:12px}
+ol{padding-left:24px}
+li{margin:9px 0}
+#source,.source-note{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+#source p{margin-top:12px}
+.further{display:grid;gap:10px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);font:20px/1.7 var(--song)}
+.further b{text-decoration:none;font-size:14px}
+.reader aside{position:sticky;top:45px;height:max-content;font-size:14px}
+.toc-links a{display:block;padding:9px 20px;border-left:1px solid var(--line)}
+.toc-links a.active{color:var(--red);border-color:var(--red);background:linear-gradient(90deg,#ebdfcb,transparent)}
+.font-tools{gap:8px;margin:22px 0}
+.font-tools button{border:1px solid #bec5b9;width:48px;height:40px}
+.font-tools button:disabled{opacity:.45;cursor:default}
+.back{color:var(--muted)}
+dialog{width:min(1180px,94vw);max-width:none;max-height:89dvh;padding:0;background:var(--paper);color:var(--ink);border:0;overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+dialog::backdrop{background:#132720a8}
+dialog header button:hover{color:#ffde97}
+dialog header{position:sticky;top:0;z-index:1;background:var(--ink);color:var(--paper);border-bottom:1px solid var(--line);justify-content:space-between;padding:14px 4%}
+dialog h2{font-size:24px}
+dialog button{font:26px Arial;width:44px;height:44px}
+.compare-content{padding:24px 4% 48px}
+.compare-content>p{font:20px/1.8 var(--kai);margin-bottom:28px;color:var(--red)}
+.parallel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%}
+.parallel>div{border-top:1px solid #adb9ab;padding-top:18px}
+.parallel h3{font-size:24px;margin:12px 0 22px}
+.parallel p{font:var(--reading-size)/1.9 var(--song);margin:0 0 12px}
+.parallel a{display:inline-block;margin:12px 0 20px}
+@media(prefers-reduced-motion:no-preference){
+  .feature,.article h1,#gloss,dialog[open]{animation:ink .38s ease-out}
+  .painting img{animation:unroll 1.7s ease-out}
+  @keyframes ink{from{opacity:.12;translate:0 5px}}
+  @keyframes unroll{from{scale:1.025;opacity:.75}}
+}
+@media(max-width:850px){
+  .reader{display:flex;flex-direction:column;gap:24px;margin-top:0}
+  .reader aside{display:flex;order:-1;position:static;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0;gap:6px}
+  .toc-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+  .toc-links a{padding:5px 0;border:0}
+  .font-tools{margin:0}
+  .back{display:none}
+  .works,.parallel{grid-template-columns:1fr}
+  .parallel{gap:32px}
+  .painting{height:330px}
+  .feature h1{font-size:38px;margin:4px 0}
+  .feature p{font-size:18px;line-height:1.54}
+  .feature a{margin-top:14px}
+}
+@media(max-width:620px){
+  .topbar{height:62px;padding:0 4%;font-size:12px}
+  .brand{font-size:20px;gap:6px;letter-spacing:.03em}
+  .seal{font-size:13px;padding:4px 3px}
+  .topbar nav{gap:14px}
+  .topbar nav a{gap:4px}
+  .topbar svg{display:none}
+  .library,.reader{margin:0 auto 52px;width:90%}
+  .painting{margin:0 -5.55%;height:338px;border-top:0}
+  .painting img{object-position:55% center}
+  .painting:before{background:linear-gradient(90deg,#f9ebccfa, #f9ebccd9 42%,transparent 96%)}
+  .feature{left:5%;max-width:94%;transform:none;top:16px}
+  .feature small{font-size:12px}
+  .feature h1{font-size:34px;letter-spacing:.04em}
+  .feature p{font-size:17px;max-width:15em;text-shadow:0 0 5px #fff0ce}
+  .feature a{font-size:12px;padding:8px 10px;margin-top:16px}
+  .turn{right:12px;bottom:16px;gap:0;font-size:12px}
+  .turn button{width:36px;height:36px}
+  .collection{flex-wrap:wrap;gap:10px;margin:24px 0 6px}
+  .collection h2{font-size:25px}
+  .search-box{width:100%}
+  .search-box input{font-size:16px}
+  .genres{gap:10px}
+  .genres button{min-width:26px}
+  #place-filter{max-width:106px}
+  .work{padding:22px 15px 20px 0}
+  .work a{font-size:20px}
+  .work small{font-size:12px}
+  .work:after{top:24px}
+  .reader aside{font-size:13px;padding:10px 0}
+  .toc-links{display:grid;grid-template-columns:repeat(3,auto);gap:0 12px}
+  .font-tools{gap:4px}
+  .font-tools button{width:38px}
+  .article h1{font-size:29px;text-wrap:pretty}
+  .article h1 .tune{display:block;font-size:.77em;color:var(--red);margin-bottom:4px}
+  .location{gap:10px}
+  .article section{margin-top:22px;padding-top:18px}
+  .article h2{font-size:21px}
+  #gloss{padding:16px 36px 16px 16px}
+  .pair-note{padding:18px}
+  dialog header{padding-block:6px}
+  dialog h2{font-size:20px}
+  .compare-content{padding:18px 6%}
+  .parallel h3{font-size:22px}
+  .parallel p{font-size:min(var(--reading-size),20px)}
+}
+@media(max-width:370px){
+  .toc-links{gap:0 7px;font-size:12px}
+  .topbar nav{gap:8px}
+  .feature h1{font-size:30px}
+}
+.discover{display:flex;gap:12px 20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:16px 0;justify-content:space-between;font:600 16px/1.7 var(--kai)}
+.discover a:nth-child(2),.discover a:first-child{color:var(--red)}
+.evidence summary,.case-notes summary{cursor:pointer;list-style:none;color:var(--red);font:600 15px/1.6 var(--kai);letter-spacing:.08em;border:1px solid;padding:1px 6px;border-radius:4px;display:inline-block}
+.evidence[open],.case-notes details[open]{width:100%}
+.evidence[open] summary,.case-notes [open] summary{background:var(--red);color:var(--paper)}
+.case-notes{display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%}
+.evidence div,.case-notes details div{font:17px/1.9 var(--song);background:#f1ebdb;color:var(--ink);padding:1em;margin-top:10px}
+mark[data-case]{color:var(--red);background:#e6c58750;border-bottom:1px dotted}
+@media(max-width:620px){
+ .discover{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:8px}
+ .discover a:last-child{grid-column:1/-1}
+ .topbar .brand{font-size:19px;gap:6px;letter-spacing:0}
+ .topbar nav{gap:8px}
+}
+@media(max-width:360px){.topbar .brand .seal{display:none}.topbar nav{font-size:11px}}
+@media print{
+  .topbar,.reader aside,.foot,.pair-note,.location button,#gloss,.article h2 small,.further,.filters,.search-box,.turn{display:none}
+  .reader{display:block;width:auto;margin:0}
+  .original{font-size:16pt}
+  .article h1{font-size:24pt}
+  .verse[aria-expanded=true]{background:none;color:inherit}
+  a{color:inherit;text-decoration:none}
+}
+@font-face{font-family:DongpoSong;src:url("../assets/reader/song.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:DongpoKai;src:url("../assets/reader/kai.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--song:DongpoSong,"Songti SC",SimSun,serif;--kai:DongpoKai,KaiTi,var(--song);--face:var(--song)}
+body[data-font=kai]{--face:var(--kai)}
+body[data-font=plain]{--face:"Microsoft YaHei","PingFang SC",sans-serif}
+.reader{width:min(1130px,92%);grid-template-columns:minmax(0,1fr) 255px;gap:5%;margin-top:36px}
+.reader aside{top:18px}
+.reader .article h1{font-weight:400;font-size:clamp(34px,3.6vw,54px);margin:10px 0}
+.reader .article section{line-height:2.05}
+.toc-links{display:grid;grid-template-columns:1fr 1fr}
+.toc-links a{padding:8px 9px}
+.notebook-link{color:var(--red);margin-right:18px}
+#memorize{background:linear-gradient(90deg,#f4eddc 0%,#f4eddcec 42%,#f8f2de61 100%),url("../assets/chibi-scroll.webp") center 63%/cover;border-block:1px solid #c8b793;padding:15px 25px 17px;margin-top:24px;scroll-margin-top:20px}
+.memo-head,.memo-actions,.reading-bar,.faces,.theme-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.memo-head{font:14px var(--song);color:var(--red);letter-spacing:.12em}
+.memo-head b{margin-right:auto;border-left:3px solid;padding-left:9px}
+.memo-head button{width:30px;height:30px;line-height:24px;border:1px solid #9375479c;border-radius:50%;font:23px/1 serif;background:#fff7e6cd}
+.memo-index{font:14px Georgia;color:#574a2f;background:#f8f3e3b8;padding:4px}
+#passage{font:400 clamp(25px,2.2vw,33px)/1.65 var(--kai);text-align:left;color:#143c31;padding:9px 0;display:block;max-width:100%;text-shadow:0 0 6px #fffce7;text-wrap:pretty}
+#passage:hover{color:#923427}
+.memo-actions{font-size:13px;gap:10px}
+.memo-actions button,.reading-bar button,.theme-row a,#browse-lines,#saved-only,#memory-list button{padding:5px 10px;border-radius:2px}
+.memo-actions button{border:1px solid #bda77b;background:#fcf7e8e0;color:#653921}
+.memo-actions #test-line,#browse-lines,#save-line[aria-pressed=true],#memory-list button[aria-pressed=true]{background:#a23c28;color:#fff8eb;border-color:#a23c28}
+.memo-actions #locate-line{border-color:transparent;color:var(--ink)}
+#text{border-top:none;padding-top:0;margin-top:20px}
+.reading-bar{border-bottom:1px solid #ccb990;padding-bottom:10px;gap:12px}
+.reading-bar h2{margin:0 auto 0 0;font-size:21px}
+.reading-bar button,.theme-row{font-size:14px;line-height:1.6}
+.faces{gap:1px}
+.faces button[aria-pressed=true],#saved-only[aria-pressed=true]{color:var(--paper);background:#19463d}
+#pronounce{color:var(--red);border:1px solid #bc906b}
+#pronounce[aria-pressed=true]{background:#f6e6cf}
+.reading-tip{font-size:13px;color:var(--muted);margin:10px 0}
+.reader .original,.parallel p{font-family:var(--face)}
+.reader .short-lines .original{background:transparent;border:none;padding:8px 0 0}
+.original{line-height:2.24;letter-spacing:.02em;overflow-wrap:anywhere}
+.short-lines .original p{margin-bottom:.28em}
+.annotated{border-bottom:1px dotted #9d8052;cursor:help}
+.annotated:hover{background:#ecd9b8;color:var(--red)}
+/* A zero-height block reserves the syllable's natural width without moving the Han baseline. */
+[data-py]{display:inline-block;vertical-align:baseline;text-indent:0;text-align:center;white-space:nowrap}
+[data-py]:before{content:attr(data-py);display:block;height:0;padding-inline:.16em;position:relative;top:calc(.62em - 5px);color:#8c4327;font:500 max(11px,.46em)/1 Arial,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none}
+.no-sound [data-py]:before{content:none}
+body:not(.no-sound) .original .preface:has([data-py]){line-height:2.5}
+.preface [data-py]:before{top:0}
+.original .chosen{box-shadow:inset 0 -.24em #ead4a479}
+.testing .original .chosen,.testing #gloss,.testing .original [data-py]:before{visibility:hidden}
+.testing #passage .answer{background:#e8dabc;color:#775e37;border-radius:3px}
+.reader aside #gloss{margin-top:20px;padding:25px 16px 18px;overflow:auto;max-height:calc(100dvh - 310px);font-size:14px}
+.reader aside #gloss dt,.reader aside #gloss dd{display:block}
+.reader aside #gloss dt{margin-top:0;font:24px/1.5 var(--kai);color:#963c29}
+.reader aside #gloss p{padding-top:10px;margin-top:12px;border-top:1px solid #c5c9b5}
+#gloss button{top:0}
+.theme-row{padding:12px 0;border-bottom:1px solid var(--line);gap:6px 18px}
+.theme-row strong{color:var(--red);letter-spacing:.08em}
+.theme-row a{font:18px var(--kai)}
+#browse-lines,#saved-only{font-size:14px;white-space:nowrap}
+#saved-only{border:1px solid #97987e}
+.collection{flex-wrap:wrap}
+#memory-list{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin:14px auto}
+#memory-list article{display:flex;gap:16px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:20px 0}
+#memory-list a{font:23px/1.7 var(--kai)}
+#memory-list small{display:block;font:13px/1.65 var(--song);color:var(--muted);margin-top:7px}
+#memory-list button{font-size:13px;border:1px solid #bfa678;flex:none}
+@media(max-width:1050px){
+.reader{grid-template-columns:minmax(0,1fr) 155px;gap:4%}
+.toc-links{display:block}.notebook-link{display:block;margin-bottom:10px}
+#memory-list{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+.reader{margin-top:0;gap:22px}
+.toc-links{display:flex}.notebook-link{margin:0}
+.reader aside{width:100%;gap:7px}.reader .article{width:100%}
+.theme-row{gap:6px}.theme-row a{font-size:16px;padding:4px}
+}
+@media(max-width:620px){
+.toc-links{display:grid;grid-template-columns:repeat(3,auto);gap:0 10px}
+.reader .article h1{font-size:30px}
+.reader aside{font-size:12px}
+.toc-links a{padding:4px 0}
+.reader aside .font-tools button{width:31px;height:33px}
+.reader .article h1 .tune{margin-bottom:2px}
+#memorize{padding:10px 12px 14px;margin-top:14px;background-position:64% 60%}
+#passage{font-size:23px}
+.memo-head{font-size:13px}
+.memo-actions,.reading-bar{gap:5px}
+.memo-actions button,.reading-bar button{font-size:12px;padding:5px 7px}
+.reading-bar h2{font-size:17px}
+.reader .original{letter-spacing:0}
+.reader .short-lines .original p:not(.preface) .phrase{max-width:100%}
+.theme-row{display:grid;grid-template-columns:1fr 1fr}
+.theme-row strong{grid-column:1/-1}
+.collection{gap:9px}
+#memory-list article{gap:8px}
+#memory-list a{font-size:20px}
+#memory-list button{padding:6px;font-size:12px}
+}
+@media print{#memorize,.reading-bar button,.reading-tip{display:none}.testing .original .chosen{visibility:visible}}
+.clause{display:inline-block;max-width:100%;text-wrap:pretty}
+#memory-list article a{min-width:0}
+#memory-list small{text-wrap:pretty}
+.collection{scroll-margin-top:22px}
+#memory-list article b{font-size:14px}
+#passage{font-family:var(--kai);text-wrap:balance}
+#memory-list a:hover small{color:var(--red)}
+@media(max-width:620px){
+  #memory-list{gap:0}
+  #memory-list article{display:grid;grid-template-columns:1fr auto;position:relative;gap:8px;padding:18px 0 12px}
+  #memory-list article a{grid-column:1/-1;display:block;line-height:1.65}
+  #memory-list small{padding-right:86px;min-height:32px;display:flex;align-items:center}
+  #memory-list button{position:absolute;bottom:12px;right:0}
+  #passage{font-size:clamp(21px,5.8vw,25px)}
+  #memorize{background-image:linear-gradient(90deg,#f4eddcf5,#f4eddcd1 60%,#f4eddc80),url("../assets/chibi-scroll.webp")}
+  .reader aside #gloss{max-height:45vh}
+}
+@media(max-width:360px){
+  .memo-actions{gap:4px}
+  .memo-actions button{padding:6px}
+  .article .reading-bar h2{font-size:16px}
+  .faces button,#pronounce{padding-inline:5px}
+}
+</style></head>
+<body><header class="topbar">
+<a class="brand" data-map href="../index.html"><span class="seal" aria-hidden="true">東坡</span>东坡山河</a>
+<nav><a data-map href="../index.html"><span aria-hidden="true">←</span> 足迹地图</a><a data-volumes href="../scrolls.html">人生专题卷</a><a data-library href="../library.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 6Q7 3 2 4V19Q7 18 12 21Q17 18 22 19V4Q17 3 12 6V21"/></svg>诗文集</a></nav>
+</header><main class="reader">
+    <article class="article">
+      <div class="meta"><b>奏议</b>苏轼　·　1071年</div>
+      <h1>上神宗皇帝书</h1>
+      <div class="location"><a href="../index.html#place=kaifeng&amp;journey=hangzhou-first&amp;work=shang-shenzong">东京 ↗</a><a class="chapter-link" href="../scrolls.html#office-letter">入卷 · 宦海浮沉 →</a>
+    
+    
+    </div>
+      <div id="memorize" data-work="shang-shenzong">
+        <div class="memo-head"><b>名句选背</b><span class="memo-index"></span><button data-move="-1" aria-label="上一句">‹</button><button data-move="1" aria-label="下一句">›</button></div>
+        <button id="passage" aria-label="定位到原文"></button>
+        <div class="memo-actions"><button id="test-line">遮住下句</button><button id="save-line" aria-pressed="false">＋ 加入选背</button><button id="locate-line">原文定位 ↓</button></div>
+        <script type="application/json" id="picks">[{"q":"臣之所欲言者三，愿陛下结人心、厚风俗、存纪纲而已。","cut":15,"targets":[1]}]</script>
+      </div>
+      <section id="text"><div class="reading-bar"><h2>原文</h2><div class="faces"><button data-face="song">宋体</button><button data-face="kai">霞鹜文楷</button><button data-face="plain">黑体</button></div><button id="pronounce" aria-pressed="true">难字注音</button></div>
+        <div class="reading-tip">点字词读笺注，点句段看解析</div>
+        <details class="guide" open><summary>长文导读 · 选段跳读</summary><nav><a href="#verse-1">买灯事</a><a href="#verse-2">上书三愿</a><a href="#verse-3">人心与新政</a><a href="#verse-13">厚风俗与“新进”</a><a href="#verse-15">内外相制</a><a href="#verse-17">结语</a></nav></details>
+        <div class="original"><p id="verse-1"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="0">熙宁四年二月□日，殿中丞直史馆判官告院权开封府推官臣苏轼，谨昧万死，再拜上书皇帝陛下。具臣近者不度愚贱，辄上封章言买灯事。自知渎犯天威，罪在不赦，席槁私室，以待斧钺之诛，而侧听逾旬，威命不至。问之府司，则买灯之事，寻已停罢。乃知陛下不惟赦之，又能听之，惊喜过望，以至感泣。何者？改过不吝，从善如流，此尧舜禹汤之所勉强而力行，秦汉以来之所绝无而仅有。顾此买灯毫发之失，岂能上累日月之明？而陛下翻然改命，曾不移刻，则所谓智出天下，而听于至愚；威加四海，而屈于匹夫。臣今知陛下可与为尧舜，可与为汤武，可与富民而措刑，可与强兵而伏戎狄矣。有君如此，其忍负之！惟当披露腹心，捐弃肝脑，尽力所至，不知其他。乃者，臣亦知天下之事，有大于买灯者矣，而独区区以此为先者。盖未信而谏，圣人不与；交浅言深，君子所戒。是以试论其小者，而其大者固将有待而后言。今陛下果赦而不诛，则是既已许之矣。许而不言，臣则有罪，是以愿终言之。</span></p><p id="verse-2"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="1">臣之所欲言者三，愿陛下结人心、厚风俗、存纪纲而已。</span></p><p id="verse-3"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="2">人莫不有所恃，人臣恃陛下之命，故能役使小民；恃陛下之法，故能胜服强暴。至于人主所恃者谁与？《书》曰：「予临兆民，凛乎若朽索之驭六马。」言天下莫危于人主也。聚则为君民，散则为仇雠，聚散之间，不容毫厘。故天下归往谓之王，人各有心谓之独夫。由此观之，人主之所恃者，人心而已。人心之于人主也，如木之有根，如灯之有膏，如鱼之有水，如农夫之有田，如商贾之有财。木无根则槁，灯无膏则灭，鱼无水则死，农夫无田则饥，商贾无财则贫，人主失人心则亡。此必然之理，不可逭之灾也。其为可畏，从古以然。苟非乐祸好狂，轻易丧志，则孰敢肆其胸臆，轻犯人心乎？昔子产焚《载书》以弭众言，赂伯石以安巨室，以为众怒难犯，专欲难成。而子夏亦曰：「信，而后劳其民；未信，则以为厉己也。」惟商鞅变法，不顾人言，虽能骤致富强，亦以召怨天下，使其民知利而不知义，见刑而不见德，虽得天下，旋踵而亡。至于其身，亦卒不免，负罪出走，而诸侯不纳，车裂以殉，而秦人莫哀。君臣之间，岂愿如此？宋襄公虽行仁义，失众而亡。田常虽不义，得众而强。是以君子未论行事之是非，先观众心之向背。谢安之用诸桓未必是，而众之所乐，则国以乂安。庾亮之召苏峻未必非，而势有不可，则反为危辱。自古及今，未有和易同众而不安，刚果自用而不危者也。</span></p><p id="verse-4"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="3">今陛下亦知人心之不悦矣。中外之人，无贤不肖，皆言祖宗以来，治财用者不过三司使副判官，经今百年，未尝阙事。今者无故又创一司，号曰制置三司条例。使六七少年日夜讲求于内，使者四十余辈，分行营干于外，造端宏大，民实惊疑，创法新奇，吏皆惶惑。贤者则求其说而不可得，未免于忧；小人则以其意而度于朝廷，遂以为谤。谓陛下以万乘之主而言利，谓执政以天子之宰而治财，商贾不行，物价腾跃。近自淮甸，远及川蜀，喧传万口，论说百端。或言京师正店，议置监官，夔路深山，当行酒禁，拘收僧尼常住，减刻兵吏廪禄，如此等类，不可胜言。而甚者至以为欲复肉刑。斯言一出，民且狼顾。陛下与二三大臣，亦闻其语矣。然而莫之顾者，徒曰我无其事，又无其意，何恤于人言。夫人言虽未必皆然，而疑似则有以致谤。人必贪财也，而后人疑其盗。人必好色也，而后人疑其淫。何者？未置此司，则无此谤，岂去岁之人皆忠厚，而今岁之人皆虚浮？孔子曰：「工欲善其事，必先利其器。」又曰：「必也正名乎。」今陛下操其器而讳其事，有其名而辞其意，虽家置一喙以自解，市列千金以购人，人必不信，谤亦不止。夫制置三司条例司，求利之名也。六七少年与使者四十余辈，求利之器也。驱鹰犬而赴林薮，语人曰，我非猎也。不如放鹰犬而兽自驯。操网罟而入江湖，语人曰，我非渔也，不如捐网罟而人自信。故臣以为消谗慝而召和气，复人心而安国本，则莫若罢制置三司条例司。</span></p><p id="verse-5"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="4">夫陛下之所以创此司者，不过以兴利除害也。使罢之而利不兴，害不除，则勿罢。罢之而天下悦，人心安，兴利除害，无所不可，则何苦而不罢？陛下欲去积弊而立法，必使宰相熟议而后行。事若不由中书，则是乱世之法，圣君贤相，夫岂其然？必若立法不免由中书，熟议不免使宰相，则此司之设，无乃冗长而无名。智者所图，贵于无迹。汉之文、景，《纪》无可书之事；唐之房、杜，《传》无可载之功，而天下之言治者与文、景，言贤者与房、杜。盖事已立而迹不见，功已成而人不知。故曰：善用兵者，无赫赫之功。岂惟用兵，事莫不然。今所图者，万分未获其一也，而迹之布于天下，已若泥中之斗兽，亦可谓拙谋矣。陛下诚欲富国，择三司官属与漕运使副，而陛下与二三大臣，孜孜讲求，磨以岁月，则积弊自去而人不知。但恐立志不坚，中道而废。孟子有言：「其进锐者其退速。」若有始有卒，自可徐徐，十年之后，何事不立？孔子曰：「欲速则不达，见小利则大事不成。」使孔子而非圣人，则此言亦不可用。《书》曰：「谋及卿士，至于庶人。翕然大同，乃底元吉。」若违多而从少，则静吉而作凶。今上自宰相大臣，既已辞免不为，则外之议论，断亦可知。宰相，人臣也，且不欲以此自污，而陛下独安受其名而不辞，非臣愚之所识也。君臣宵旰，几一年矣，而富国之效，茫如捕风，徒闻内帑出数百万缗，祠部度五千余人耳。以此为术，其谁不能。</span></p><p id="verse-6"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="5">且遣使纵横，本非令典。汉武遣绣衣直指，桓帝遣八使，皆以守宰狼籍，盗贼公行，出于无术，行此下策。宋文帝元嘉之政，比于文、景，当时责成郡县，未尝遣使。及至孝武，以为郡县迟缓，始命台使督之，以至萧齐，此弊不革。故景陵王子良上疏，极言其弊，以为此等朝辞禁门，情态即异，暮宿村县，威福便行，驱追邮传，折辱守宰，公私劳扰，民不聊生。唐开元中，宇文融奏置劝农判官使裴宽等二十九人，并摄御史，分行天下，招携户口，检责漏田。时张说、杨瑒、皇甫璟、杨相如皆以为不便，而相继罢黜。虽得户八十余万，皆州县希旨，以主为客，以少为多。及使百官集议都省，而公卿以下，惧融威势，不敢异辞。陛下试取其《传》而读之，观其所行，为是为否？近者均税宽恤，冠盖相望，朝廷亦旋觉其非，而天下至今以为谤。曾未数岁，是非较然。臣恐后之视今，亦犹今之视昔。且其所遣，尤不适宜。事少而员多，人轻而权重。夫人轻而权重，则人多不服，或致侮慢以兴争。事少而员多，则无以为功，必须生事以塞责。陛下虽严赐约束，不许邀功，然人臣事君之常情，不从其令而从其意。今朝廷之意，好动而恶静，好同而恶异，指趣所在，谁敢不从？臣恐陛下赤子，自此无宁岁矣。</span></p><p id="verse-7"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="6">至于所行之事，行路皆知其难。何者？汴水浊流，自生民以来，不以种稻。秦人之歌曰：「泾水一石，其泥数斗。且溉且粪，长我禾黍。」何尝言长我粳稻耶？今欲陂而清之，万顷之稻，必用千顷之陂，一岁一淤，三岁而满矣。陛下遽信其说，即使相视地形，万一官吏苟且顺从，真谓陛下有意兴作，上糜帑廪，下夺农时，堤防一开，水失故道，虽食议者之肉，何补于民。天下久平，民物滋息，四方遗利，盖略尽矣。今欲凿空访寻水利，所谓即鹿无虞，岂惟徒劳，必大烦扰。凡有擘画利害，不问何人，小则随事酬劳，大则量才录用。若官私格沮，并重行黜降，不以赦原。若材力不办兴修，便许申奏替换，赏可谓重，罚可谓轻。然并终不言诸色人妄有申陈或官私误兴工役，当得何罪。如此，则妄庸轻剽，浮浪奸人，自此争言水利矣。成功则有赏，败事则无诛。官司虽知其疏，岂可便行抑退？所在追集老少，相视可否，吏卒所过，鸡犬一空。若非灼然难行，必须且为兴役。何则？格沮之罪重，而误兴之过轻。人多爱身，势必如此。且古陂废堰，多为侧近冒耕，岁月既深，已同永业，苟欲兴复，必尽追收，人心或摇，甚非善政。又有好讼之党，多怨之人，妄言某处可作陂渠，规坏所怨田产，或指人旧业，以为官陂，冒佃之讼，必倍今日。臣不知朝廷本无一事，何苦而行此哉。</span></p><p id="verse-8"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="7">自古役人，必用乡户，犹食之必用五谷，衣之必用丝麻，济川之必用舟楫，行地之必用牛马，虽其间或有以他物充代，然终非天下所可常行。今者徒闻江浙之间，数郡雇役，而欲措之天下，是犹见燕晋之枣栗，岷蜀之蹲鸱，而欲以废五谷，岂不难哉！又欲官卖所在坊场，以充衙前雇直，虽有长役，更无酬劳。长役所得既微，自此必渐衰散，则州郡事体，憔悴可知。士大夫捐亲戚，弃坟墓，以从官于四方者，宣力之余，亦欲取乐，此人之至情也。若凋弊太甚，厨传萧然，则似危邦之陋风，恐非太平之盛观。陛下诚虑及此，必不肯为。且今法令莫严于御军，军法莫严于逃窜，禁军三犯，厢军五犯，大率处死。然逃军常半天下，不知雇人为役，与厢军何异？若有逃者，何以罪之？其势必轻于逃军，则其逃必甚于今日，为其官长，不亦难乎？近者虽使乡户颇得雇人，然而所雇逃亡，乡户犹任其责。今遂欲于两税之外，别立一科，谓之庸钱，以备官雇。则雇人之责，官所自任矣。自唐杨炎废租庸调以为两税，取大历十四应干赋敛之数，以定两税之额，则是租调与庸，两税既兼之矣。今两税如故，奈何复欲取庸？圣人之立法，必虑后世，岂可于两税之外，生出科名哉！万一不幸，后世有多欲之君，辅之以聚敛之臣，庸钱不除，差役仍旧，使天下怨毒，推所从来，则必有任其咎者矣。又欲使坊郭等第之民，与乡户均役，品官形势之家，与齐民并事。其说曰：「《周礼》田不耕者出屋粟，宅不毛者有里布。而汉世宰相之子，不免戍边。」此其所以藉口也。古者官养民，今者民养官。给之以田而不耕，劝之以农而不力，于是乎有里布屋粟夫家之征。今民无以为生，去为商贾，事势当耳，何名役之？且一岁之戍，不过三日，三日之雇，其直三百。今世三大户之役，自公卿以降，毋得免者，其费岂特三百而已哉。大抵事若可行，不必皆有故事。若民所不悦，俗所不安，纵有经典明文，无补于怨。若行此二者，必怨无疑。女户单丁，盖天民之穷者也。古之王者，首务恤此。而今陛下首欲役之，此等苟非户将绝而未亡，则是家有丁而尚幼。若假之数岁，则必成丁而就役，老死而没官。富有四海，忍不加恤？</span></p><p id="verse-9"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="8">孟子曰：「始作俑者，其无后乎？」《春秋》书「作丘甲」、「用田赋」，皆重其始为民患也。青苗放钱，自昔有禁。今陛下始立成法，每岁常行，虽云不许抑配，而数世之后，暴君污吏，陛下能保之欤？异日天下恨之，国史记之曰：青苗钱自陛下始，岂不惜哉！且东南买绢，本用见钱，陕西粮草，不许折兑。朝廷既有着令，职司又每举行。然而买绢未尝不折盐，粮草未尝不折钞，乃知青苗不许抑配之说，亦是空文。只如治平之初，拣刺义勇，当时诏旨慰谕，明言永不戍边，着在简书，有如盟约。于今几日，议论已摇，或以代还东军，或欲抵换弓手，约束难恃，岂不明哉。纵使此令决行，果不抑配，计其间愿请之户，必皆孤贫不济之人。家若自有赢余，何至与官交易？此等鞭挞已急，则继之逃亡，逃亡之余，则均之邻保。势有必至，理有固然。且夫常平之为法也，可谓至矣，所守者约，而所及者广。借使万家之邑，止有千斛，而谷贵之际，千斛在市，物价自平。一市之价既平，一邦之食自足，无操瓢乞丐之弊，无里正催驱之劳。今若变为青苗，家贷一斛，则千户之外，孰救其饥？且常平官钱，常患其少，若尽数收籴，则无借贷，若留充借贷，则所籴几何？乃知常平青苗，其势不能两立，坏彼成此，所丧愈多，亏官害民，虽悔何逮？臣窃计陛下欲考其实，则必亦问人，人知陛下方欲力行，必谓此法有利无害。以臣愚见，恐未可凭。何以明之？臣顷在陕西，见刺义勇，提举诸县，臣尝亲行，愁怨之民，哭声振野。当时奉使还者，皆言民尽乐为。希合取容，自古如此。不然，则山东之盗，二世何缘不觉？南诏之败，明皇何缘不知？今虽未至于此，亦望陛下审听而已。</span></p><p id="verse-10"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="9">昔汉武之世，财力匮竭，用贾人桑弘羊之说，买贱卖贵，谓之均输。于时商贾不行，盗贼滋炽，几至于乱。孝昭既立，学者争排其说，霍光顺民所欲，从而予之，天下归心，遂以无事。不意今者此论复兴。立法之初，其说尚浅，徒言徙贵就贱，用近易远。然而广置官属，多出缗钱，豪商大贾，皆疑而不敢动，以为虽不明言贩卖，然既已许之变易，变易既行，而不与商贾争利者，未之闻也。夫商贾之事，曲折难行，其买也先期而与钱，其卖也后期而取直，多方相济，委曲相通，倍称之息，由此而得。今官买是物，必先设官置吏，簿书廪禄，为费已厚。非良不售，非贿不行，是以官买之价，比民必贵。及其卖也，弊复如前，商贾之利，何缘而得？朝廷不知虑此，乃捐五百万缗以与之。此钱一出，恐不可复。纵使其间薄有所获，而征商之额，所损必多。今有人为其主牧牛羊，不告其主，而以一牛易五羊。一牛之失，则隐而不言，五羊之获，则指为劳绩。陛下以为坏常平而言青苗之功，亏商税而取均输之利，何以异此？</span></p><p id="verse-11"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="10">陛下天机洞照，圣略如神，此事至明，岂有不晓？必谓已行之事，不欲中变，恐天下以为执德不一，用人不终，是以迟留岁月，庶几万一，臣窃以为过矣。古之英主，无出汉高。郦生谋挠楚权，欲复六国，高祖曰善，趣刻印。及闻留侯之言，吐哺而骂之曰：「趣销印。」夫称善未几，继之以骂，刻印、销印，有同儿戏。何尝累高祖之知人？适足明圣人之无我。陛下以为可而行之，知其不可而罢之，至圣至明，无以加此。议者必谓民可与乐成，难与虑始，故劝陛下坚执不顾，期于必行。此乃战国贪功之人，行险侥幸之说。陛下若信而用之，则是徇高论而逆至情，持空名而邀实祸，未及乐成，而怨已起矣。臣之所愿结人心者，此之谓也。</span></p><p id="verse-12"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="11">士之进言者，为不少矣，亦尝有以国家之所以存亡、历数之所以长短告陛下者乎？夫国家之所以存亡者，在道德之浅深，不在乎强与弱；历数之所以长短者，在风俗之厚薄，不在乎富与贫。道德诚深，风俗诚厚，虽贫且弱，不害于长而存。道德诚浅，风俗诚薄，虽强且富，不救于短而亡。人主知此，则知所轻重矣。是以古之贤君，不以弱而忘道德，不以贫而伤风俗，而智者观人之国，亦以此而察之。齐至强也，周公知其后必有篡弑之臣。卫至弱也，季子知其后亡。吴破楚入郢，而陈大夫逢滑知楚之必复。晋武既平吴，何曾知其将乱。隋文既平陈，房乔知其不久。元帝斩郅支，朝呼韩，功多于武、宣矣，偷安而王氏之衅生。宣宗收燕赵，复河隍，力强于宪、武矣，销兵而庞勋之乱起。故臣愿陛下务崇道德而厚风俗，不愿陛下急于有功而贪富强。使陛下富如隋，强如秦，西取灵武，北取燕蓟，谓之有功可也，而国之长短，则不在此。夫国之长短，如人之寿夭，人之寿夭在元气，国之长短在风俗。世有尪羸而寿考，亦有盛壮而暴亡。若元气犹存，则尫羸而无害。及其已耗，则盛壮而愈危。是以善养生者，慎起居，节饮食，导引关节，吐故纳新。不得已而用药，则择其品之上、性之良，可以久服而无害者，则五脏和平而寿命长。不善养生者，薄节慎之功，迟吐纳之效，厌上药而用下品，伐真气而助强阳，根本危空，僵仆无日。天下之势，与此无殊。故臣愿陛下爱惜风俗，如护元气。</span></p><p id="verse-13"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="12">古之圣人，非不知深刻之法可以齐众，勇悍之夫可以集事，忠厚近于迂阔，老成初若迟钝。然终不肯以彼而易此者，知其所得小而所丧大也。曹参，贤相也，曰慎无扰狱市。黄霸，循吏也，曰治道去泰甚。或讥谢安以清谈废事，安笑曰，秦用法吏，二世而亡。刘晏为度支，专用果锐少年，务在急速集事，好利之党，相师成风。德宗初即位，擢崔佑甫为相。佑甫以道德宽大，推广上意，故建中之政，其声翕然，天下想望，庶几贞观。及卢杞为相，讽上以刑名整齐天下，驯致浇薄，以及播迁。我仁祖之御天下也，持法至宽，用人有叙，专务掩覆过失，未尝轻改旧章。然考其成功，则曰未至，以言乎用兵，则十出而九败，以言乎府库，则仅足而无余。徒以德泽在人，风俗知义。是以升遐之日，天下如丧考妣，社稷长远，终必赖之。则仁祖可谓知本矣。今议者不察，徒见其末年吏多因循，事不振举，乃欲矫之以苛察，齐之以智能，招来新进勇锐之人，以图一切速成之效，未享其利，浇风已成。且大时不齐，人谁无过？国君贪垢，至察无徒。若陛下多方包容，则人材取次可用。必欲广置耳目，务求瑕疵，则人不自安，各图苟免，恐非朝廷之福，亦岂陛下所愿哉？汉文欲拜虎圈啬夫，释之以为利口伤俗。今若以口舌捷给而取士，以应对迟钝而退人，以虚诞无实为能文，以矫激不仕为有德，则先王之泽，遂将散微。</span></p><p id="verse-14"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="13">自古用人，必须历试。虽有卓异之器，必有已成之功，一则使其更变而知难，事不轻作，一则待其功高而望重，人自无辞。昔先主以黄忠为后将军，而诸葛亮忧其不可，以为忠之名望，素非关、张之伦，若班爵遽同，则必不悦，其关公果以为言。以黄忠豪勇之姿，以先主君臣之契，尚复虑此，况其他乎？世常谓汉文不用贾生，以为深恨。臣尝推究其旨，窃谓不然。贾生固天下之奇才，所言亦一时之良策。然请为属国欲以系单于，则是处士之大言，少年之锐气。昔高祖以三十万众困于平城，当时将相群臣，岂无贾生之比？三表五饵，人知其疏，而欲以困中行说，尤不可信矣。兵，凶器也，而易言之，正如赵括之轻秦，李信之易楚。若文帝亟用其说，则天下殆将不安。使贾生尝历艰难，亦必自悔其说，用之晚岁，其术必精，不幸丧亡，非意所及。不然，文帝岂弃材之主？绦、灌岂蔽贤之士？至于晁错，尤号刻薄，文帝之世，止于太子家令，而景帝既立，以为御史大夫，申屠嘉贤相，发愤而死，纷更政令，天下骚然。及至七国发难，而错之术亦穷矣。文、景优劣，于斯可见。大抵名器爵禄，人所奔趋，必使积劳而后迁，以明持久而难得，则人各安其分，不敢躁求。今若多开骤进之门，使有意外之得，公卿侍从，跬步可图，其得者既不肯以侥幸自名，则其不得者必皆以沉沦为恨。使天下常调，举生妄心，耻不若人，何所不至？欲望风俗之厚，岂可得哉。选人之改京官，常须十年以上，荐更险阻，计析毫厘。其间一事聱牙，常至终身沦弃。今乃以一人之荐，举而予之，犹恐未称，章服随至。使积劳久次而得者，何以厌服哉？夫常调之人，非守则令，员多阙少，久已患之，不可复开多门以待巧进。若巧者侵夺已甚，则拙者迫怵无聊，利害相形，不得不察。故近岁朴拙之人愈少，而巧进之士益多。惟陛下重之惜之，哀之救之。如近日三司献言，使天下郡选一人，催驱三司文字，许之先次指射以酬其劳，则数年之后，审官吏部，又有三百余人得先占阙，常调待次，不其愈难？此外勾当发运均输，按行农田水利，已振监司之体，各怀进用之心，转对者望以称旨而骤迁，奏课者求为优等而速化，相胜以力，相高以言，而名实乱矣。惟陛下以简易为法，以清净为心，使奸无所缘，而民德归厚。臣之所愿厚风俗者，此之谓也。</span></p><p id="verse-15"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="14">古者建国，使内外相制，轻重相权。如周如唐，则外重而内轻。如秦如魏，则外轻而内重。内重之弊，必有奸臣指鹿之患。外重之弊，必有大国问鼎之忧。圣人方盛而虑衰，常先立法以救弊。国家租赋籍于计省，重兵聚于京师，以古揆今，则似内重。恭惟祖宗所以深计而预图，固非小臣所能亿度而周知。然观其委任台谏之一端，则是圣人过防之至计。历观秦、汉以及五代，谏诤而死，盖数百人。而自建隆以来，未尝罪一言者，纵有薄责，旋即超升。许以风闻，而无官长。风采所系，不问尊卑。言及乘舆，则天子改容；事关廊庙，则宰相待罪。故仁宗之世，议者讥宰相但奉行台谏风旨而已。圣人深意，流俗岂知？擢用台谏固未必皆贤，所言亦未必皆是，然须养其锐气而借之重权者，岂徒然哉？将以折奸臣之萌，而救内重之弊也。夫奸臣之始，以台谏折之而有余，及其既成，以干戈取之而不足。今法令严密，朝廷清明，所谓奸臣，万无此理。然而养猫所以去鼠，不可以无鼠而养不捕之猫。畜狗所以防奸，不可以无奸而畜不吠之狗。陛下得不上念祖宗设此官之意，下为子孙立万世之防，朝廷纪纲，孰大于此？</span></p><p id="verse-16"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="15">臣自幼小所记，及闻长老之谈，皆谓台谏所言，常随天下公议。公议所与，台谏亦与之；公议所击，台谏亦击之。及至英庙之初，始建称亲之议，本非人主大过，亦无礼典明文，徒以众心未安，公议不允，当时台谏，以死争之。今者物论沸腾，怨讟交至，公议所在，亦可知矣，而相顾不发，中外失望。夫弹劾积威之后，虽庸人亦可奋扬；风采消委之余，虽豪杰有所不能振起。臣恐自兹以往，习惯成风，尽为执政私人，以致人主孤立。纪纲一废，何事不生？孔子曰：「鄙夫可与事君也欤？其未得之也，患得之；既得之，患失之。苟患失之，无所不至矣。」臣始读此书，疑其太过，以为鄙夫之患失，不过备位而苟容。及观李斯忧蒙恬之夺其权，则立二世以亡秦；卢杞忧李怀光之数其恶，则误德宗以再乱。其心本生于患失，而其祸乃至于丧邦。孔子之言，良不为过。是以知为国者，平居必常有忘躯犯颜之士，则临难庶几有徇义守死之臣。若平居尚不能一言，则临难何以责其死节？人臣苟皆如此，天下亦曰殆哉。君子和而不同，小人同而不和。和如和羹，同如济水。故孙宝有言：「周公大圣，召公大贤，犹不相悦，着于经典。两不相损。」晋之王导，可谓元臣，每与客言，举坐称善，而王述不悦，以为人非尧舜，安得每事尽善，导亦敛衽谢之。若使言无不同，意无不合，更唱迭和，何者非贤？万一有小人居其间，则人主何缘知觉？臣之所愿存纪纲者，此之谓也。</span></p><p id="verse-17"><span class="verse" tabindex="0" role="button" aria-expanded="false" aria-controls="gloss" data-verse="16">臣非敢历诋新政，苟为异论。如近日裁减皇族恩例、刊定任子条式、修完器械、阅习鼓旗，皆陛下神算之至明，乾刚之必断，物议既允，臣安敢有辞。然至于所献三言，则非臣之私见，中外所病，其谁不知？昔禹戒舜曰：「无若丹朱傲，惟慢游是好。」舜岂有是哉！周公戒成王曰：「无若商王，受之迷乱，酗于酒德。」成王岂有是哉！周昌以汉高为桀、纣，刘毅以晋武为桓、灵，当时人君，曾莫之罪，而书之史册，以为美谈。使臣所献三言，皆朝廷未尝有此，则天下之幸，臣与有焉。若有万一似之，则陛下安可不察？然而臣之为计，可谓愚矣。以蝼蚁之命，试雷霆之威，积其狂愚，岂可屡赦？大则身首异处，破坏家门，小则削籍投荒，流离道路。虽然，陛下必不为此。何也？臣天赋至愚，笃于自信。向者与议学校贡举，首违大臣本意，已期窜逐，敢意自全。而陛下独然其言，曲赐召对，从容久之，至谓臣曰：「方今政令得失安在？虽朕过失，指陈可也。」臣即对曰：「陛下生知之性，天纵文武，不患不明，不患不勤，不患不断，但患求治太速，进人太锐，听言太广。」又俾具述所以然之状。陛下颔之曰：「卿所献三言，朕当熟思之。」臣之狂愚，非独今日，陛下容之久矣。岂其容之于始而不赦之于终？恃此而言，所以不惧。臣之所惧者，讥刺既众，怨仇实多，必将诋臣以深文，中臣以危法，使陛下虽欲赦臣而不可得，岂不殆哉！死亡不辞，但恐天下以臣为戒，无复言者，是以思之经月，夜以继日，表成复毁，至于再三。感陛下听其一言，怀不能已，卒吐其说。惟陛下怜其愚忠而卒赦之，不胜俯伏待罪忧恐之至。</span></p></div>
+        <div id="gloss" role="region" aria-label="随文读解" hidden><button aria-label="收起读解">×</button><div aria-live="polite"></div></div>
+      </section>
+      
+      
+      <section id="background"><h2>创作背景</h2><p>熙宁四年二月，苏轼在京任职，借此前进言买灯的机会向宋神宗上书。信中针对熙宁新法展开论辩，对政策后果有许多推测，宜与当时赞成变法者的理由对读。</p></section>
+      <section id="notes"><h2>字词注释</h2><dl><dt data-term="权" data-sound="">权</dt><dd>暂时代理官职。</dd><dt data-term="封章" data-sound="">封章</dt><dd>密封进呈的奏章。</dd><dt data-term="三司" data-sound="">三司</dt><dd>宋代分掌盐铁、度支、户部的财政机构合称。</dd><dt data-term="制置三司条例司" data-sound="">制置三司条例司</dt><dd>熙宁初年为筹划财政改革而设的机构。</dd><dt data-term="内帑" data-sound="nèi tǎng"><ruby>内帑<rt>nèi tǎng</rt></ruby></dt><dd>皇室府库存财。</dd><dt data-term="缗" data-sound="mín"><ruby>缗<rt>mín</rt></ruby></dt><dd>成串的钱，用作计钱单位。</dd><dt data-term="陂" data-sound="bēi"><ruby>陂<rt>bēi</rt></ruby></dt><dd>蓄水的池塘。</dd><dt data-term="乡户" data-sound="">乡户</dt><dd>当地编入户籍的民户。</dd><dt data-term="抑配" data-sound="">抑配</dt><dd>强令摊派。</dd><dt data-term="常平" data-sound="">常平</dt><dd>指谷贱时收籴、谷贵时出粜以调节粮价的制度。</dd><dt data-term="青苗" data-sound="">青苗</dt><dd>青黄不接时由官府贷给民户、到期还本付息的办法。</dd><dt data-term="均输" data-sound="">均输</dt><dd>这里涉及由官府调配物资、择地采买的办法。</dd><dt data-term="历数" data-sound="">历数</dt><dd>指王朝延续的年数。</dd><dt data-term="台谏" data-sound="tái jiàn"><ruby>台谏<rt>tái jiàn</rt></ruby></dt><dd>御史台官员与谏官的合称。</dd><dt data-term="任子" data-sound="">任子</dt><dd>官员子弟凭父辈官职获得入仕机会。</dd><dt data-term="昧万死" data-sound="">昧万死</dt><dd>冒着死罪陈言，臣子上奏时的谦惧之辞。</dd><dt data-term="斧钺" data-sound="fǔ yuè"><ruby>斧钺<rt>fǔ yuè</rt></ruby></dt><dd>古代刑威的象征，指严惩。</dd><dt data-term="纪纲" data-sound="">纪纲</dt><dd>治理国家的法度秩序。</dd><dt data-term="逾旬" data-sound="yú xún"><ruby>逾旬<rt>yú xún</rt></ruby></dt><dd>过了十天。</dd></dl></section>
+      <section id="analysis"><h2>逐段解析</h2><div class="analysis-part"><blockquote>熙宁四年二月□日，殿中丞直史馆判官告院权开封府推官臣苏轼，谨昧万死，再拜上书皇帝陛下。具臣近者不度愚贱，辄上封章言买灯事。自知渎犯天威，罪在不赦，席槁私室，以待斧钺之诛，而侧听逾旬，威命不至。问之府司，则买灯之事，寻已停罢。乃知陛下不惟赦之，又能听之，惊喜过望，以至感泣。何者？改过不吝，从善如流，此尧舜禹汤之所勉强而力行，秦汉以来之所绝无而仅有。顾此买灯毫发之失，岂能上累日月之明？而陛下翻然改命，曾不移刻，则所谓智出天下，而听于至愚；威加四海，而屈于匹夫。臣今知陛下可与为尧舜，可与为汤武，可与富民而措刑，可与强兵而伏戎狄矣。有君如此，其忍负之！惟当披露腹心，捐弃肝脑，尽力所至，不知其他。乃者，臣亦知天下之事，有大于买灯者矣，而独区区以此为先者。盖未信而谏，圣人不与；交浅言深，君子所戒。是以试论其小者，而其大者固将有待而后言。今陛下果赦而不诛，则是既已许之矣。许而不言，臣则有罪，是以愿终言之。</blockquote><p>开篇追叙一封谈买灯的奏章，故意把事情说得小。既然前一次进言没有获罪，苏轼便把皇帝的宽容解释为允许自己继续深谈，进而说此时缄默才有罪。</p></div><div class="analysis-part"><blockquote>臣之所欲言者三，愿陛下结人心、厚风俗、存纪纲而已。</blockquote><p>极短一段单列三个动宾结构。以下篇幅长短不一，每部分末尾却都用“臣之所愿”回扣，读者可以循此找到文章的分界。</p></div><div class="analysis-part"><blockquote>人莫不有所恃，人臣恃陛下之命，故能役使小民；恃陛下之法，故能胜服强暴。至于人主所恃者谁与？《书》曰：「予临兆民，凛乎若朽索之驭六马。」言天下莫危于人主也。聚则为君民，散则为仇雠，聚散之间，不容毫厘。故天下归往谓之王，人各有心谓之独夫。由此观之，人主之所恃者，人心而已。人心之于人主也，如木之有根，如灯之有膏，如鱼之有水，如农夫之有田，如商贾之有财。木无根则槁，灯无膏则灭，鱼无水则死，农夫无田则饥，商贾无财则贫，人主失人心则亡。此必然之理，不可逭之灾也。其为可畏，从古以然。苟非乐祸好狂，轻易丧志，则孰敢肆其胸臆，轻犯人心乎？昔子产焚《载书》以弭众言，赂伯石以安巨室，以为众怒难犯，专欲难成。而子夏亦曰：「信，而后劳其民；未信，则以为厉己也。」惟商鞅变法，不顾人言，虽能骤致富强，亦以召怨天下，使其民知利而不知义，见刑而不见德，虽得天下，旋踵而亡。至于其身，亦卒不免，负罪出走，而诸侯不纳，车裂以殉，而秦人莫哀。君臣之间，岂愿如此？宋襄公虽行仁义，失众而亡。田常虽不义，得众而强。是以君子未论行事之是非，先观众心之向背。谢安之用诸桓未必是，而众之所乐，则国以乂安。庾亮之召苏峻未必非，而势有不可，则反为危辱。自古及今，未有和易同众而不安，刚果自用而不危者也。</blockquote><p>臣子可以倚仗君命，君主又凭什么维持权威？这个反问把读者带到六马与朽索前。再用谢安、庾亮的例子，将决策本身的对错与人们愿不愿接受分开。</p></div><div class="analysis-part"><blockquote>今陛下亦知人心之不悦矣。中外之人，无贤不肖，皆言祖宗以来，治财用者不过三司使副判官，经今百年，未尝阙事。今者无故又创一司，号曰制置三司条例。使六七少年日夜讲求于内，使者四十余辈，分行营干于外，造端宏大，民实惊疑，创法新奇，吏皆惶惑。贤者则求其说而不可得，未免于忧；小人则以其意而度于朝廷，遂以为谤。谓陛下以万乘之主而言利，谓执政以天子之宰而治财，商贾不行，物价腾跃。近自淮甸，远及川蜀，喧传万口，论说百端。或言京师正店，议置监官，夔路深山，当行酒禁，拘收僧尼常住，减刻兵吏廪禄，如此等类，不可胜言。而甚者至以为欲复肉刑。斯言一出，民且狼顾。陛下与二三大臣，亦闻其语矣。然而莫之顾者，徒曰我无其事，又无其意，何恤于人言。夫人言虽未必皆然，而疑似则有以致谤。人必贪财也，而后人疑其盗。人必好色也，而后人疑其淫。何者？未置此司，则无此谤，岂去岁之人皆忠厚，而今岁之人皆虚浮？孔子曰：「工欲善其事，必先利其器。」又曰：「必也正名乎。」今陛下操其器而讳其事，有其名而辞其意，虽家置一喙以自解，市列千金以购人，人必不信，谤亦不止。夫制置三司条例司，求利之名也。六七少年与使者四十余辈，求利之器也。驱鹰犬而赴林薮，语人曰，我非猎也。不如放鹰犬而兽自驯。操网罟而入江湖，语人曰，我非渔也，不如捐网罟而人自信。故臣以为消谗慝而召和气，复人心而安国本，则莫若罢制置三司条例司。</blockquote><p>从议论纷纷写到鹰犬、网罟。旁人根据出门所带的器具揣测目的，正如百姓根据新设机构判断朝廷的用意。苏轼据此请求撤司。</p></div><div class="analysis-part"><blockquote>夫陛下之所以创此司者，不过以兴利除害也。使罢之而利不兴，害不除，则勿罢。罢之而天下悦，人心安，兴利除害，无所不可，则何苦而不罢？陛下欲去积弊而立法，必使宰相熟议而后行。事若不由中书，则是乱世之法，圣君贤相，夫岂其然？必若立法不免由中书，熟议不免使宰相，则此司之设，无乃冗长而无名。智者所图，贵于无迹。汉之文、景，《纪》无可书之事；唐之房、杜，《传》无可载之功，而天下之言治者与文、景，言贤者与房、杜。盖事已立而迹不见，功已成而人不知。故曰：善用兵者，无赫赫之功。岂惟用兵，事莫不然。今所图者，万分未获其一也，而迹之布于天下，已若泥中之斗兽，亦可谓拙谋矣。陛下诚欲富国，择三司官属与漕运使副，而陛下与二三大臣，孜孜讲求，磨以岁月，则积弊自去而人不知。但恐立志不坚，中道而废。孟子有言：「其进锐者其退速。」若有始有卒，自可徐徐，十年之后，何事不立？孔子曰：「欲速则不达，见小利则大事不成。」使孔子而非圣人，则此言亦不可用。《书》曰：「谋及卿士，至于庶人。翕然大同，乃底元吉。」若违多而从少，则静吉而作凶。今上自宰相大臣，既已辞免不为，则外之议论，断亦可知。宰相，人臣也，且不欲以此自污，而陛下独安受其名而不辞，非臣愚之所识也。君臣宵旰，几一年矣，而富国之效，茫如捕风，徒闻内帑出数百万缗，祠部度五千余人耳。以此为术，其谁不能。</blockquote><p>先让对方保留“兴利除害”的目标，再问实现目标是否非设此司不可。末尾逐笔举出内帑和度僧的事，追问国库进项究竟从何而来。</p></div><div class="analysis-part"><blockquote>且遣使纵横，本非令典。汉武遣绣衣直指，桓帝遣八使，皆以守宰狼籍，盗贼公行，出于无术，行此下策。宋文帝元嘉之政，比于文、景，当时责成郡县，未尝遣使。及至孝武，以为郡县迟缓，始命台使督之，以至萧齐，此弊不革。故景陵王子良上疏，极言其弊，以为此等朝辞禁门，情态即异，暮宿村县，威福便行，驱追邮传，折辱守宰，公私劳扰，民不聊生。唐开元中，宇文融奏置劝农判官使裴宽等二十九人，并摄御史，分行天下，招携户口，检责漏田。时张说、杨瑒、皇甫璟、杨相如皆以为不便，而相继罢黜。虽得户八十余万，皆州县希旨，以主为客，以少为多。及使百官集议都省，而公卿以下，惧融威势，不敢异辞。陛下试取其《传》而读之，观其所行，为是为否？近者均税宽恤，冠盖相望，朝廷亦旋觉其非，而天下至今以为谤。曾未数岁，是非较然。臣恐后之视今，亦犹今之视昔。且其所遣，尤不适宜。事少而员多，人轻而权重。夫人轻而权重，则人多不服，或致侮慢以兴争。事少而员多，则无以为功，必须生事以塞责。陛下虽严赐约束，不许邀功，然人臣事君之常情，不从其令而从其意。今朝廷之意，好动而恶静，好同而恶异，指趣所在，谁敢不从？臣恐陛下赤子，自此无宁岁矣。</blockquote><p>出使者总要带些成绩回来。把“令”与“意”分开，便能解释何以即使明令禁止邀功，下属也可能猜度上意，主动生事。</p></div><div class="analysis-part"><blockquote>至于所行之事，行路皆知其难。何者？汴水浊流，自生民以来，不以种稻。秦人之歌曰：「泾水一石，其泥数斗。且溉且粪，长我禾黍。」何尝言长我粳稻耶？今欲陂而清之，万顷之稻，必用千顷之陂，一岁一淤，三岁而满矣。陛下遽信其说，即使相视地形，万一官吏苟且顺从，真谓陛下有意兴作，上糜帑廪，下夺农时，堤防一开，水失故道，虽食议者之肉，何补于民。天下久平，民物滋息，四方遗利，盖略尽矣。今欲凿空访寻水利，所谓即鹿无虞，岂惟徒劳，必大烦扰。凡有擘画利害，不问何人，小则随事酬劳，大则量才录用。若官私格沮，并重行黜降，不以赦原。若材力不办兴修，便许申奏替换，赏可谓重，罚可谓轻。然并终不言诸色人妄有申陈或官私误兴工役，当得何罪。如此，则妄庸轻剽，浮浪奸人，自此争言水利矣。成功则有赏，败事则无诛。官司虽知其疏，岂可便行抑退？所在追集老少，相视可否，吏卒所过，鸡犬一空。若非灼然难行，必须且为兴役。何则？格沮之罪重，而误兴之过轻。人多爱身，势必如此。且古陂废堰，多为侧近冒耕，岁月既深，已同永业，苟欲兴复，必尽追收，人心或摇，甚非善政。又有好讼之党，多怨之人，妄言某处可作陂渠，规坏所怨田产，或指人旧业，以为官陂，冒佃之讼，必倍今日。臣不知朝廷本无一事，何苦而行此哉。</blockquote><p>从泾水歌中辨禾黍与水稻之别，继而追问重修水利会动到谁的田产。水土能否适用、旧业归谁，都是一纸兴修命令难以回答的问题。</p></div><div class="analysis-part"><blockquote>自古役人，必用乡户，犹食之必用五谷，衣之必用丝麻，济川之必用舟楫，行地之必用牛马，虽其间或有以他物充代，然终非天下所可常行。今者徒闻江浙之间，数郡雇役，而欲措之天下，是犹见燕晋之枣栗，岷蜀之蹲鸱，而欲以废五谷，岂不难哉！又欲官卖所在坊场，以充衙前雇直，虽有长役，更无酬劳。长役所得既微，自此必渐衰散，则州郡事体，憔悴可知。士大夫捐亲戚，弃坟墓，以从官于四方者，宣力之余，亦欲取乐，此人之至情也。若凋弊太甚，厨传萧然，则似危邦之陋风，恐非太平之盛观。陛下诚虑及此，必不肯为。且今法令莫严于御军，军法莫严于逃窜，禁军三犯，厢军五犯，大率处死。然逃军常半天下，不知雇人为役，与厢军何异？若有逃者，何以罪之？其势必轻于逃军，则其逃必甚于今日，为其官长，不亦难乎？近者虽使乡户颇得雇人，然而所雇逃亡，乡户犹任其责。今遂欲于两税之外，别立一科，谓之庸钱，以备官雇。则雇人之责，官所自任矣。自唐杨炎废租庸调以为两税，取大历十四应干赋敛之数，以定两税之额，则是租调与庸，两税既兼之矣。今两税如故，奈何复欲取庸？圣人之立法，必虑后世，岂可于两税之外，生出科名哉！万一不幸，后世有多欲之君，辅之以聚敛之臣，庸钱不除，差役仍旧，使天下怨毒，推所从来，则必有任其咎者矣。又欲使坊郭等第之民，与乡户均役，品官形势之家，与齐民并事。其说曰：「《周礼》田不耕者出屋粟，宅不毛者有里布。而汉世宰相之子，不免戍边。」此其所以藉口也。古者官养民，今者民养官。给之以田而不耕，劝之以农而不力，于是乎有里布屋粟夫家之征。今民无以为生，去为商贾，事势当耳，何名役之？且一岁之戍，不过三日，三日之雇，其直三百。今世三大户之役，自公卿以降，毋得免者，其费岂特三百而已哉。大抵事若可行，不必皆有故事。若民所不悦，俗所不安，纵有经典明文，无补于怨。若行此二者，必怨无疑。女户单丁，盖天民之穷者也。古之王者，首务恤此。而今陛下首欲役之，此等苟非户将绝而未亡，则是家有丁而尚幼。若假之数岁，则必成丁而就役，老死而没官。富有四海，忍不加恤？</blockquote><p>从五谷丝麻说起，把沿用已久的差役讲成生活常理。这一类比本身可以质疑。到女户、单丁将承担何种负担时，争论才落到各户不同的处境上。</p></div><div class="analysis-part"><blockquote>孟子曰：「始作俑者，其无后乎？」《春秋》书「作丘甲」、「用田赋」，皆重其始为民患也。青苗放钱，自昔有禁。今陛下始立成法，每岁常行，虽云不许抑配，而数世之后，暴君污吏，陛下能保之欤？异日天下恨之，国史记之曰：青苗钱自陛下始，岂不惜哉！且东南买绢，本用见钱，陕西粮草，不许折兑。朝廷既有着令，职司又每举行。然而买绢未尝不折盐，粮草未尝不折钞，乃知青苗不许抑配之说，亦是空文。只如治平之初，拣刺义勇，当时诏旨慰谕，明言永不戍边，着在简书，有如盟约。于今几日，议论已摇，或以代还东军，或欲抵换弓手，约束难恃，岂不明哉。纵使此令决行，果不抑配，计其间愿请之户，必皆孤贫不济之人。家若自有赢余，何至与官交易？此等鞭挞已急，则继之逃亡，逃亡之余，则均之邻保。势有必至，理有固然。且夫常平之为法也，可谓至矣，所守者约，而所及者广。借使万家之邑，止有千斛，而谷贵之际，千斛在市，物价自平。一市之价既平，一邦之食自足，无操瓢乞丐之弊，无里正催驱之劳。今若变为青苗，家贷一斛，则千户之外，孰救其饥？且常平官钱，常患其少，若尽数收籴，则无借贷，若留充借贷，则所籴几何？乃知常平青苗，其势不能两立，坏彼成此，所丧愈多，亏官害民，虽悔何逮？臣窃计陛下欲考其实，则必亦问人，人知陛下方欲力行，必谓此法有利无害。以臣愚见，恐未可凭。何以明之？臣顷在陕西，见刺义勇，提举诸县，臣尝亲行，愁怨之民，哭声振野。当时奉使还者，皆言民尽乐为。希合取容，自古如此。不然，则山东之盗，二世何缘不觉？南诏之败，明皇何缘不知？今虽未至于此，亦望陛下审听而已。</blockquote><p>青苗一节连续退让。即使没人强迫借贷，仍有欠款由谁承担、常平本钱如何分用的问题。最后并列陕西亲见的哭声与使者的报喜，提醒皇帝留意消息从何而来。</p></div><div class="analysis-part"><blockquote>昔汉武之世，财力匮竭，用贾人桑弘羊之说，买贱卖贵，谓之均输。于时商贾不行，盗贼滋炽，几至于乱。孝昭既立，学者争排其说，霍光顺民所欲，从而予之，天下归心，遂以无事。不意今者此论复兴。立法之初，其说尚浅，徒言徙贵就贱，用近易远。然而广置官属，多出缗钱，豪商大贾，皆疑而不敢动，以为虽不明言贩卖，然既已许之变易，变易既行，而不与商贾争利者，未之闻也。夫商贾之事，曲折难行，其买也先期而与钱，其卖也后期而取直，多方相济，委曲相通，倍称之息，由此而得。今官买是物，必先设官置吏，簿书廪禄，为费已厚。非良不售，非贿不行，是以官买之价，比民必贵。及其卖也，弊复如前，商贾之利，何缘而得？朝廷不知虑此，乃捐五百万缗以与之。此钱一出，恐不可复。纵使其间薄有所获，而征商之额，所损必多。今有人为其主牧牛羊，不告其主，而以一牛易五羊。一牛之失，则隐而不言，五羊之获，则指为劳绩。陛下以为坏常平而言青苗之功，亏商税而取均输之利，何以异此？</blockquote><p>一牛换五羊，若只报告羊多了五只，就看不见牛少了一头。苏轼以此要求把均输所得与商税减收合看，并把前一段的常平与青苗也纳入比较。</p></div><div class="analysis-part"><blockquote>陛下天机洞照，圣略如神，此事至明，岂有不晓？必谓已行之事，不欲中变，恐天下以为执德不一，用人不终，是以迟留岁月，庶几万一，臣窃以为过矣。古之英主，无出汉高。郦生谋挠楚权，欲复六国，高祖曰善，趣刻印。及闻留侯之言，吐哺而骂之曰：「趣销印。」夫称善未几，继之以骂，刻印、销印，有同儿戏。何尝累高祖之知人？适足明圣人之无我。陛下以为可而行之，知其不可而罢之，至圣至明，无以加此。议者必谓民可与乐成，难与虑始，故劝陛下坚执不顾，期于必行。此乃战国贪功之人，行险侥幸之说。陛下若信而用之，则是徇高论而逆至情，持空名而邀实祸，未及乐成，而怨已起矣。臣之所愿结人心者，此之谓也。</blockquote><p>设想皇帝已明白弊端，只是顾虑朝令夕改。这一层揣度给改弦更张留了余地，结句再将前面几项具体争执收回到“结人心”。</p></div><div class="analysis-part"><blockquote>士之进言者，为不少矣，亦尝有以国家之所以存亡、历数之所以长短告陛下者乎？夫国家之所以存亡者，在道德之浅深，不在乎强与弱；历数之所以长短者，在风俗之厚薄，不在乎富与贫。道德诚深，风俗诚厚，虽贫且弱，不害于长而存。道德诚浅，风俗诚薄，虽强且富，不救于短而亡。人主知此，则知所轻重矣。是以古之贤君，不以弱而忘道德，不以贫而伤风俗，而智者观人之国，亦以此而察之。齐至强也，周公知其后必有篡弑之臣。卫至弱也，季子知其后亡。吴破楚入郢，而陈大夫逢滑知楚之必复。晋武既平吴，何曾知其将乱。隋文既平陈，房乔知其不久。元帝斩郅支，朝呼韩，功多于武、宣矣，偷安而王氏之衅生。宣宗收燕赵，复河隍，力强于宪、武矣，销兵而庞勋之乱起。故臣愿陛下务崇道德而厚风俗，不愿陛下急于有功而贪富强。使陛下富如隋，强如秦，西取灵武，北取燕蓟，谓之有功可也，而国之长短，则不在此。夫国之长短，如人之寿夭，人之寿夭在元气，国之长短在风俗。世有尪羸而寿考，亦有盛壮而暴亡。若元气犹存，则尫羸而无害。及其已耗，则盛壮而愈危。是以善养生者，慎起居，节饮食，导引关节，吐故纳新。不得已而用药，则择其品之上、性之良，可以久服而无害者，则五脏和平而寿命长。不善养生者，薄节慎之功，迟吐纳之效，厌上药而用下品，伐真气而助强阳，根本危空，僵仆无日。天下之势，与此无殊。故臣愿陛下爱惜风俗，如护元气。</blockquote><p>换一个衡量政治成败的时间尺度。眼前强盛与长久存续未必同步，如同药物让人一时亢奋也可能损及元气。这个比方解释了风俗为何值得珍惜。</p></div><div class="analysis-part"><blockquote>古之圣人，非不知深刻之法可以齐众，勇悍之夫可以集事，忠厚近于迂阔，老成初若迟钝。然终不肯以彼而易此者，知其所得小而所丧大也。曹参，贤相也，曰慎无扰狱市。黄霸，循吏也，曰治道去泰甚。或讥谢安以清谈废事，安笑曰，秦用法吏，二世而亡。刘晏为度支，专用果锐少年，务在急速集事，好利之党，相师成风。德宗初即位，擢崔佑甫为相。佑甫以道德宽大，推广上意，故建中之政，其声翕然，天下想望，庶几贞观。及卢杞为相，讽上以刑名整齐天下，驯致浇薄，以及播迁。我仁祖之御天下也，持法至宽，用人有叙，专务掩覆过失，未尝轻改旧章。然考其成功，则曰未至，以言乎用兵，则十出而九败，以言乎府库，则仅足而无余。徒以德泽在人，风俗知义。是以升遐之日，天下如丧考妣，社稷长远，终必赖之。则仁祖可谓知本矣。今议者不察，徒见其末年吏多因循，事不振举，乃欲矫之以苛察，齐之以智能，招来新进勇锐之人，以图一切速成之效，未享其利，浇风已成。且大时不齐，人谁无过？国君贪垢，至察无徒。若陛下多方包容，则人材取次可用。必欲广置耳目，务求瑕疵，则人不自安，各图苟免，恐非朝廷之福，亦岂陛下所愿哉？汉文欲拜虎圈啬夫，释之以为利口伤俗。今若以口舌捷给而取士，以应对迟钝而退人，以虚诞无实为能文，以矫激不仕为有德，则先王之泽，遂将散微。</blockquote><p>办事迅速、对答机敏都容易当场看见，老成忠厚却要日久方知。虎圈啬夫的故事把风俗如何形成，落实到君主当众奖赏哪一种才能。</p></div><div class="analysis-part"><blockquote>自古用人，必须历试。虽有卓异之器，必有已成之功，一则使其更变而知难，事不轻作，一则待其功高而望重，人自无辞。昔先主以黄忠为后将军，而诸葛亮忧其不可，以为忠之名望，素非关、张之伦，若班爵遽同，则必不悦，其关公果以为言。以黄忠豪勇之姿，以先主君臣之契，尚复虑此，况其他乎？世常谓汉文不用贾生，以为深恨。臣尝推究其旨，窃谓不然。贾生固天下之奇才，所言亦一时之良策。然请为属国欲以系单于，则是处士之大言，少年之锐气。昔高祖以三十万众困于平城，当时将相群臣，岂无贾生之比？三表五饵，人知其疏，而欲以困中行说，尤不可信矣。兵，凶器也，而易言之，正如赵括之轻秦，李信之易楚。若文帝亟用其说，则天下殆将不安。使贾生尝历艰难，亦必自悔其说，用之晚岁，其术必精，不幸丧亡，非意所及。不然，文帝岂弃材之主？绦、灌岂蔽贤之士？至于晁错，尤号刻薄，文帝之世，止于太子家令，而景帝既立，以为御史大夫，申屠嘉贤相，发愤而死，纷更政令，天下骚然。及至七国发难，而错之术亦穷矣。文、景优劣，于斯可见。大抵名器爵禄，人所奔趋，必使积劳而后迁，以明持久而难得，则人各安其分，不敢躁求。今若多开骤进之门，使有意外之得，公卿侍从，跬步可图，其得者既不肯以侥幸自名，则其不得者必皆以沉沦为恨。使天下常调，举生妄心，耻不若人，何所不至？欲望风俗之厚，岂可得哉。选人之改京官，常须十年以上，荐更险阻，计析毫厘。其间一事聱牙，常至终身沦弃。今乃以一人之荐，举而予之，犹恐未称，章服随至。使积劳久次而得者，何以厌服哉？夫常调之人，非守则令，员多阙少，久已患之，不可复开多门以待巧进。若巧者侵夺已甚，则拙者迫怵无聊，利害相形，不得不察。故近岁朴拙之人愈少，而巧进之士益多。惟陛下重之惜之，哀之救之。如近日三司献言，使天下郡选一人，催驱三司文字，许之先次指射以酬其劳，则数年之后，审官吏部，又有三百余人得先占阙，常调待次，不其愈难？此外勾当发运均输，按行农田水利，已振监司之体，各怀进用之心，转对者望以称旨而骤迁，奏课者求为优等而速化，相胜以力，相高以言，而名实乱矣。惟陛下以简易为法，以清净为心，使奸无所缘，而民德归厚。臣之所愿厚风俗者，此之谓也。</blockquote><p>历试有双重作用，任事者亲历艰难，旁观者也有机会信服。段末反过来写人人猜测升迁门径时，连奏报的内容都会随之改变。</p></div><div class="analysis-part"><blockquote>古者建国，使内外相制，轻重相权。如周如唐，则外重而内轻。如秦如魏，则外轻而内重。内重之弊，必有奸臣指鹿之患。外重之弊，必有大国问鼎之忧。圣人方盛而虑衰，常先立法以救弊。国家租赋籍于计省，重兵聚于京师，以古揆今，则似内重。恭惟祖宗所以深计而预图，固非小臣所能亿度而周知。然观其委任台谏之一端，则是圣人过防之至计。历观秦、汉以及五代，谏诤而死，盖数百人。而自建隆以来，未尝罪一言者，纵有薄责，旋即超升。许以风闻，而无官长。风采所系，不问尊卑。言及乘舆，则天子改容；事关廊庙，则宰相待罪。故仁宗之世，议者讥宰相但奉行台谏风旨而已。圣人深意，流俗岂知？擢用台谏固未必皆贤，所言亦未必皆是，然须养其锐气而借之重权者，岂徒然哉？将以折奸臣之萌，而救内重之弊也。夫奸臣之始，以台谏折之而有余，及其既成，以干戈取之而不足。今法令严密，朝廷清明，所谓奸臣，万无此理。然而养猫所以去鼠，不可以无鼠而养不捕之猫。畜狗所以防奸，不可以无奸而畜不吠之狗。陛下得不上念祖宗设此官之意，下为子孙立万世之防，朝廷纪纲，孰大于此？</blockquote><p>第三层先讲朝廷内外轻重，再落到台谏。捕鼠的猫和守门的狗把防患之意说得极明白，眼下平安恰恰容易使人轻看预警者的本领。</p></div><div class="analysis-part"><blockquote>臣自幼小所记，及闻长老之谈，皆谓台谏所言，常随天下公议。公议所与，台谏亦与之；公议所击，台谏亦击之。及至英庙之初，始建称亲之议，本非人主大过，亦无礼典明文，徒以众心未安，公议不允，当时台谏，以死争之。今者物论沸腾，怨讟交至，公议所在，亦可知矣，而相顾不发，中外失望。夫弹劾积威之后，虽庸人亦可奋扬；风采消委之余，虽豪杰有所不能振起。臣恐自兹以往，习惯成风，尽为执政私人，以致人主孤立。纪纲一废，何事不生？孔子曰：「鄙夫可与事君也欤？其未得之也，患得之；既得之，患失之。苟患失之，无所不至矣。」臣始读此书，疑其太过，以为鄙夫之患失，不过备位而苟容。及观李斯忧蒙恬之夺其权，则立二世以亡秦；卢杞忧李怀光之数其恶，则误德宗以再乱。其心本生于患失，而其祸乃至于丧邦。孔子之言，良不为过。是以知为国者，平居必常有忘躯犯颜之士，则临难庶几有徇义守死之臣。若平居尚不能一言，则临难何以责其死节？人臣苟皆如此，天下亦曰殆哉。君子和而不同，小人同而不和。和如和羹，同如济水。故孙宝有言：「周公大圣，召公大贤，犹不相悦，着于经典。两不相损。」晋之王导，可谓元臣，每与客言，举坐称善，而王述不悦，以为人非尧舜，安得每事尽善，导亦敛衽谢之。若使言无不同，意无不合，更唱迭和，何者非贤？万一有小人居其间，则人主何缘知觉？臣之所愿存纪纲者，此之谓也。</blockquote><p>以记忆中的台谏与当下情形对照。王述在满座赞同声中提出异议，说明一句不合拍的话也能帮助人主辨别，众口一词反会遮蔽差别。</p></div><div class="analysis-part"><blockquote>臣非敢历诋新政，苟为异论。如近日裁减皇族恩例、刊定任子条式、修完器械、阅习鼓旗，皆陛下神算之至明，乾刚之必断，物议既允，臣安敢有辞。然至于所献三言，则非臣之私见，中外所病，其谁不知？昔禹戒舜曰：「无若丹朱傲，惟慢游是好。」舜岂有是哉！周公戒成王曰：「无若商王，受之迷乱，酗于酒德。」成王岂有是哉！周昌以汉高为桀、纣，刘毅以晋武为桓、灵，当时人君，曾莫之罪，而书之史册，以为美谈。使臣所献三言，皆朝廷未尝有此，则天下之幸，臣与有焉。若有万一似之，则陛下安可不察？然而臣之为计，可谓愚矣。以蝼蚁之命，试雷霆之威，积其狂愚，岂可屡赦？大则身首异处，破坏家门，小则削籍投荒，流离道路。虽然，陛下必不为此。何也？臣天赋至愚，笃于自信。向者与议学校贡举，首违大臣本意，已期窜逐，敢意自全。而陛下独然其言，曲赐召对，从容久之，至谓臣曰：「方今政令得失安在？虽朕过失，指陈可也。」臣即对曰：「陛下生知之性，天纵文武，不患不明，不患不勤，不患不断，但患求治太速，进人太锐，听言太广。」又俾具述所以然之状。陛下颔之曰：「卿所献三言，朕当熟思之。」臣之狂愚，非独今日，陛下容之久矣。岂其容之于始而不赦之于终？恃此而言，所以不惧。臣之所惧者，讥刺既众，怨仇实多，必将诋臣以深文，中臣以危法，使陛下虽欲赦臣而不可得，岂不殆哉！死亡不辞，但恐天下以臣为戒，无复言者，是以思之经月，夜以继日，表成复毁，至于再三。感陛下听其一言，怀不能已，卒吐其说。惟陛下怜其愚忠而卒赦之，不胜俯伏待罪忧恐之至。</blockquote><p>先列自己赞成的新政，给前文批评标出范围。末尾回到写这封信的经过，一再毁稿说明开口之难。他担忧个人受罚还会让后来者噤声，正与“存纪纲”相接。</p></div></section>
+      <section id="study"><h2>学习要点</h2><ol><li>找出三次“臣之所愿”，比较各部分篇幅。</li><li>画出常平、青苗两种用款方式，再判断千斛之例依赖哪些假设。</li><li>对读篇首买灯和篇末毁稿，解释上书本身怎样成为论据。</li></ol></section>
+      <section id="source"><h2>出处与版本</h2><a href="https://zh.wikisource.org/wiki/上神宗皇帝書_(蘇軾)" target="_blank" rel="noopener">核对原文来源 ↗</a><p>据维基文库《上神宗皇帝书》转简体，调整标点和分段。篇首日数据底本保留“□”。“审听而己”据语意作“审听而已”。文中所叙设司及遣使等事涉及此前政令，不据此推定各项措施在上书当日均照旧施行。</p><p>组诗按所标篇次收录。古籍转录仍可能存在异文。</p></section>
+      <nav class="further"><b>同地再读</b><a data-read href="yuzhong-ziyou.html">狱中寄子由二首 →</a><a data-read href="xingshang-lun.html">刑赏忠厚之至论 →</a></nav>
+    </article>
+    <aside aria-label="篇内目录"><nav class="toc-links"><a href="#text">原文</a><a href="#background">创作背景</a><a href="#notes">字词注释</a><a href="#analysis">逐段解析</a><a href="#study">学习要点</a><a href="#source">出处与版本</a></nav>
+      <div class="font-tools" aria-label="原文字号"><button data-size="-1" aria-label="缩小原文字号">字−</button><button data-size="1" aria-label="放大原文字号">字＋</button></div>
+      <a class="notebook-link" href="../library.html#recite">我的选背 ↗</a>
+      <a class="back" href="#">回到篇首 ↑</a>
+    </aside>
+  </main>
+<footer class="foot">东坡山河　·　诗文选读<span>原文与异文见各篇出处，注释及解析由本站整理。</span></footer>
+<script>(()=>{
+  const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+  const params=new URLSearchParams(location.search),context=new URLSearchParams();
+  for(const key of ['journey','place','work','yr','life']){
+    const value=params.get(key);
+    if(value&&/^[a-z0-9-]+$/.test(value))context.set(key,value);
+  }
+  const append=(link,query)=>{
+    const url=new URL(link.href);
+    url.search=query.toString();
+    link.href=url.href;
+  };
+  const fromScroll=params.get('scroll');
+  const hasMap=context.size>0;
+  if(fromScroll&&/^[a-z]+-[a-z]+$/.test(fromScroll)){
+    context.set('scroll',fromScroll);
+    const back=$('[data-volumes]');
+    back.hash=fromScroll;back.textContent='← 返回专题';
+  }
+  if(hasMap){
+    all('[data-map]').forEach(a=>append(a,context));
+    $('.topbar nav [data-map]').textContent='← 返回行程';
+    all('[data-volumes],.discover a[href*=scrolls],.theme-row a').forEach(a=>append(a,context));
+    context.set('from','map');
+  }
+  for(const key of ['q','genre','region','pair'])if(params.has(key))context.set(key,params.get(key));
+  const updateLinks=()=>all('[data-read],[data-library]').forEach(a=>append(a,context));
+  updateLinks();
+  if($('#catalogue')){
+    const catalogue=JSON.parse($('#catalogue').textContent);
+    const input=$('#search'),region=$('#place-filter'),buttons=all('[data-genre]'),items=all('.work');
+    const panels=all('.feature');
+    let current=Number(params.get('pair'))||0;
+    if(!Number.isInteger(current)||!panels[current])current=0;
+    let genre=buttons.find(b=>b.dataset.genre===params.get('genre'))?.dataset.genre||'全部';
+    input.value=params.get('q')||'';
+    region.value=params.get('region')||'';
+    if(region.selectedIndex<0)region.value='';
+    function remember(){
+      for(const [k,v] of Object.entries({q:input.value.trim(),genre:genre==='全部'?'':genre,region:region.value,pair:current})){
+        if(v)context.set(k,v);else context.delete(k);
+      }
+      updateLinks();
+      if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(context.size?'?'+context:'')+location.hash);
+    }
+    function turn(step){
+      current=(current+step+panels.length)%panels.length;
+      panels.forEach((p,i)=>p.hidden=current!==i);
+      $('#theme-select').value=current;
+      const picture=$('.painting img');
+      picture.src=panels[current].dataset.illustration;
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)picture.animate([{opacity:.45,scale:1.03},{opacity:1,scale:1}],{duration:650});
+      $('#theme-count').textContent=String(current+1).padStart(2,'0')+' / '+panels.length;
+      remember();
+    }
+    $('#theme-select').onchange=e=>turn(+e.target.value-current);
+    all('[data-step]').forEach(b=>b.onclick=()=>turn(Number(b.dataset.step)));
+    turn(0);
+    const normalize=s=>s.replace(/[\s\p{P}]/gu,'');
+    const searchable=catalogue.map(w=>normalize(w.search+' '+w.location+' '+w.yearLabel));
+    const excerpts=items.map(item=>item.querySelector('.excerpt').textContent);
+    function filter(){
+      const q=normalize(input.value);
+      let count=0;
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.genre===genre)));
+      catalogue.forEach((w,i)=>{
+        const placeOK=!region.value||(region.value==='other'?!w.placeIds.length:w.placeIds.includes(region.value));
+        const show=placeOK&&(genre==='全部'||genre===w.category)&&searchable[i].includes(q);
+        items[i].hidden=!show;
+        if(!show)return;
+        count++;
+        const text=w.search.slice(w.search.indexOf(' ')+1);
+        const pos=text.indexOf(input.value.trim());
+        const excerpt=items[i].querySelector('.excerpt');
+        excerpt.textContent=excerpts[i];
+        if(q&&pos>=0){
+          const start=Math.max(0,pos-10),end=Math.min(text.length,pos+input.value.trim().length+16);
+          const mark=document.createElement('mark');
+          mark.textContent=input.value.trim();
+          excerpt.replaceChildren((start?'…':'')+text.slice(start,pos),mark,text.slice(pos+mark.textContent.length,end)+(end<text.length?'…':''));
+        }
+      });
+      $('#result-count').textContent=count+'篇';
+      $('#empty').hidden=count!==0;
+      remember();
+      window.dispatchEvent(new Event('collectionfilter'));
+    }
+    input.oninput=filter;
+    region.onchange=filter;
+    buttons.forEach(b=>b.onclick=()=>{genre=b.dataset.genre;filter();});
+    $('#reset').onclick=()=>{input.value='';genre='全部';region.value='';filter();input.focus();};
+    filter();
+    return;
+  }
+  let size=matchMedia('(max-width:620px)').matches?21:24;
+  try{size=Number(localStorage.getItem('study-font'))||size;}catch{}
+  const controls=all('[data-size]');
+  function apply(){
+    size=Math.max(18,Math.min(28,size));
+    document.documentElement.style.setProperty('--reading-size',size+'px');
+    controls.forEach(b=>b.disabled=Number(b.dataset.size)>0?size>=28:size<=18);
+  }
+  controls.forEach(b=>b.onclick=()=>{
+    size+=Number(b.dataset.size);apply();
+    try{localStorage.setItem('study-font',size);}catch{}
+  });
+  apply();
+  const gloss=$('#gloss'),prose=all('.analysis-part p'),terms=all('dt[data-term]');
+  let active,activeTerm;
+  function closeGloss(){
+    if(active)active.setAttribute('aria-expanded','false');
+    gloss.hidden=true;
+    active=null;
+  }
+  function explain(verse,term){
+    const repeated=active===verse&&activeTerm===term;
+    closeGloss();
+    if(repeated)return;
+    active=verse;activeTerm=term;
+    active.setAttribute('aria-expanded','true');
+    const box=gloss.querySelector('div');
+    box.replaceChildren(prose[Number(verse.dataset.verse)].cloneNode(true));
+    for(const dt of terms){
+      if(term?dt.dataset.term!==term:!dt.dataset.term.split(/[／、]/).some(term=>term&&verse.textContent.includes(term)))continue;
+      const line=document.createElement('dl');
+      line.append(dt.cloneNode(true),dt.nextElementSibling.cloneNode(true));
+      if(term)box.prepend(line);else box.append(line);
+    }
+    if(term&&innerWidth>1050)document.querySelector('.reader aside').append(gloss);else verse.closest('p').after(gloss);
+    gloss.hidden=false;
+    if(!gloss.closest('aside')&&gloss.getBoundingClientRect().bottom>innerHeight-16)verse.scrollIntoView({block:'start'});
+  }
+  all('[data-verse]').forEach(v=>{
+    v.onclick=e=>{if(!window.getSelection()?.toString())explain(v,e.target.closest('[data-gloss]')?.dataset.gloss);};
+    v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();explain(v);}};
+  });
+  gloss.querySelector('button').onclick=()=>{active?.focus({preventScroll:true});closeGloss();};
+  all('mark[data-case]').forEach(m=>m.onclick=e=>{
+    e.stopPropagation();
+    const note=document.getElementById('term-'+m.dataset.case);
+    note.open=true;note.scrollIntoView({block:'nearest'});
+  });
+  const dialog=$('#comparison');
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog?.open)closeGloss();});
+  if(dialog){
+    all('[data-compare]').forEach(b=>b.onclick=()=>dialog.showModal());
+    $('[data-close]').onclick=()=>dialog.close();
+    dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
+    dialog.onclose=()=>{if(location.hash==='#compare')history.replaceState(null,'',location.href.split('#')[0]);};
+    if(location.hash==='#compare')dialog.showModal();
+  }
+  const sections=all('.article section'),toc=all('.toc-links a');
+  function mark(){
+    let i=sections.findLastIndex(s=>s.getBoundingClientRect().top<=innerHeight*.26);
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)i=sections.length-1;
+    toc.forEach((a,j)=>a.classList.toggle('active',j===Math.max(0,i)));
+  }
+  addEventListener('scroll',mark,{passive:true});mark();
+})();
+(()=>{
+  const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
+  const savedKey='dongpo-memories-1';
+  function get(k){try{return localStorage.getItem(k)}catch{return null}}
+  function store(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
+  function readList(){try{const a=JSON.parse(get(savedKey));return new Set(Array.isArray(a)?a:[])}catch{return new Set()}}
+  function save(key,button){
+    const items=readList();
+    if(items.has(key))items.delete(key);else items.add(key);
+    if(!store(savedKey,JSON.stringify([...items]))){button.textContent='当前浏览器无法保存';return false}
+    return true;
+  }
+  const saveLabel=(button,selected)=>{
+    button.textContent=selected?'✓ 已选背':'＋ 加入选背';
+    button.setAttribute('aria-pressed',String(selected));
+    button.title=selected?'移出选背':'保存到本机的选背本';
+  };
+  function compose(target,text){
+    for(const unit of text.match(/[^，。；、！？：]+[，。；、！？：]?/gu)||[]){
+      const clause=document.createElement('span');
+      clause.className='clause';clause.textContent=unit;target.append(clause);
+    }
+  }
+  if($('#catalogue')){
+    const works=JSON.parse($('#catalogue').textContent),cards=all('.work'),list=$('#memory-list'),toggle=$('#browse-lines'),mine=$('#saved-only');
+    let browsing=false,filtered=false;
+    function render(){
+      const saved=readList();
+      toggle.setAttribute('aria-pressed',String(browsing));
+      toggle.textContent=browsing?'返回篇目':'名句选背';
+      mine.hidden=!browsing;mine.textContent=filtered?'全部名句':'我的选背 · '+saved.size;
+      mine.setAttribute('aria-pressed',String(filtered));
+      list.hidden=!browsing;$('.works').hidden=browsing;
+      if(!browsing){$('#result-count').textContent=cards.filter(c=>!c.hidden).length+'篇';return}
+      const fragment=document.createDocumentFragment();
+      let count=0;
+      works.forEach((w,i)=>{
+        if(cards[i].hidden)return;
+        const source=cards[i].querySelector('a');
+        w.quotes.forEach((q,n)=>{
+          const id=w.id+'.'+n;
+          if(filtered&&!saved.has(id))return;
+          const row=document.createElement('article'),a=document.createElement('a'),b=document.createElement('button'),label=document.createElement('small');
+          const u=new URL(source.href);u.hash='line-'+(n+1);
+          a.href=u.href;compose(a,q);label.textContent='《'+source.textContent+'》';
+          a.append(label);saveLabel(b,saved.has(id));
+          b.onclick=()=>{if(save(id,b)){const top=scrollY;render();window.scrollTo(0,top)}};
+          row.append(a,b);fragment.append(row);count++;
+        });
+      });
+      list.replaceChildren(fragment);
+      if(!count&&filtered)list.textContent='当前筛选下还没有选背。点“全部名句”，选择想记住的句子。';
+      $('#result-count').textContent=count+'句';
+    }
+    function browse(){
+      browsing=['#recite','#lines'].includes(location.hash);filtered=location.hash==='#recite';
+      render();
+      if(browsing)requestAnimationFrame(()=>$('.collection').scrollIntoView({block:'start'}));
+    }
+    toggle.onclick=()=>{if(browsing){location.hash='catalogue-top'}else location.hash='lines'};
+    $('.collection').id='catalogue-top';
+    mine.onclick=()=>location.hash=filtered?'lines':'recite';
+    addEventListener('collectionfilter',render);
+    addEventListener('hashchange',browse);
+    addEventListener('pageshow',render);addEventListener('storage',render);browse();
+    return;
+  }
+  const holder=$('#memorize');
+  if(!holder)return;
+  const picks=JSON.parse($('#picks').textContent),panels=all('[data-verse]');
+  const lookup=[];
+  for(const dt of all('#notes dt')){
+    const words=dt.dataset.term.split(/[／、]/);
+    const sound=dt.dataset.sound.split(/\s*\/\s*/);
+    words.forEach((word,i)=>{
+      if(word.length===1&&!dt.dataset.sound)return;
+      const syllables=(sound[i]||'').split(' ');
+      lookup.push({word,term:dt.dataset.term,syllables:syllables.length===word.length?syllables:[]});
+    });
+  }
+  lookup.sort((a,b)=>b.word.length-a.word.length);
+  const marked=new Set();
+  function annotate(container){
+    const walker=document.createTreeWalker(container,NodeFilter.SHOW_TEXT),nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    for(const node of nodes){
+      if(node.parentElement.closest('mark'))continue;
+      const str=node.data,fragment=document.createDocumentFragment();
+      let i=0,last=0;
+      while(i<str.length){
+        const hit=lookup.find(t=>str.startsWith(t.word,i)&&!(t.word.length===1&&marked.has(t.word)));
+        if(!hit){i++;continue}
+        const {word,term,syllables}=hit;
+        fragment.append(str.slice(last,i));
+        const span=document.createElement('span');
+        span.className='annotated';span.dataset.gloss=term;
+        const first=!marked.has(word);
+        if(first&&syllables.length&&syllables[0]){
+          [...word].forEach((c,k)=>{
+            const unit=document.createElement('span');
+            unit.dataset.py=syllables[k];unit.textContent=c;
+            span.append(unit);
+          });
+          span.title=word+' · '+syllables.join(' ');
+        }else span.textContent=word;
+        marked.add(word);
+        fragment.append(span);
+        i+=word.length;last=i;
+      }
+      if(last){fragment.append(str.slice(last));node.replaceWith(fragment)}
+    }
+  }
+  panels.forEach(annotate);
+  // Record text offsets only once. Decorations must never change the underlying edition.
+  const runs=[];
+  let full='';
+  for(const panel of panels){
+    const walker=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+      const node=walker.currentNode;
+      const text=node.data;
+      const start=full.length;
+      full+=text.replaceAll('\n','');
+      runs.push({node,start,end:full.length});
+    }
+  }
+  const highlights=picks.map(({q})=>{
+    const a=full.indexOf(q),b=a+q.length;
+    return {a,b};
+  });
+  for(const {node,start,end} of runs){
+    if(start===end||!highlights.some(({a,b})=>a<end&&b>start))continue;
+    const f=document.createDocumentFragment();
+    let offset=start,part=null,last;
+    for(const c of node.data){
+      const indices=highlights.flatMap(({a,b},i)=>offset>=a&&offset<b?[i]:[]).join(' ');
+      if(!part||indices!==last){
+        part=indices?document.createElement('span'):document.createTextNode('');
+        if(indices)part.dataset.pick=indices;
+        last=indices;f.append(part);
+      }
+      part.textContent+=c;if(c!=='\n')offset+=c.length;
+    }
+    node.replaceWith(f);
+  }
+  const marks=all('[data-pick]');
+  const sound=$('#pronounce');
+  function showSound(on){document.body.classList.toggle('no-sound',!on);sound.setAttribute('aria-pressed',String(on))}
+  showSound(get('study-pinyin')!=='off');
+  sound.onclick=()=>{const on=sound.getAttribute('aria-pressed')!=='true';showSound(on);store('study-pinyin',on?'on':'off')};
+  function type(face){
+    document.body.dataset.font=face;
+    all('[data-face]').forEach(b=>b.setAttribute('aria-pressed',String(face===b.dataset.face)));
+  }
+  type(['song','kai','plain'].includes(get('study-type'))?get('study-type'):'song');
+  all('[data-face]').forEach(b=>b.onclick=()=>{type(b.dataset.face);store('study-type',b.dataset.face)});
+  const prompt=$('#passage'),test=$('#test-line'),pin=$('#save-line');
+  const key=()=>holder.dataset.work+'.'+index;
+  let index=0,testing=false;
+  function refresh(){
+    const {q,cut}=picks[index];
+    prompt.replaceChildren();compose(prompt,q.slice(0,cut));
+    const answer=document.createElement('span');
+    answer.className='answer';if(testing)answer.textContent='　···　';else compose(answer,q.slice(cut));
+    prompt.append(answer);
+    test.textContent=testing?'揭晓下句':'遮住下句';
+    prompt.setAttribute('aria-label',testing?'揭晓下句':q+'，定位原文');
+    holder.classList.toggle('testing',testing);
+    $('.memo-index').textContent=(index+1)+' / '+picks.length;
+    all('[data-move]').forEach(b=>b.hidden=picks.length===1);
+    saveLabel(pin,readList().has(key()));
+    marks.forEach(el=>el.classList.toggle('chosen',el.dataset.pick.split(' ').includes(String(index))));
+    document.body.classList.toggle('testing',testing);
+  }
+  function reveal(){testing=false;refresh()}
+  function locate(){
+    reveal();
+    const v=$('.original .chosen').closest('[data-verse]');
+    $('.original .chosen').scrollIntoView({block:'center'});v.focus({preventScroll:true});
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('.original .chosen').animate([{background:'#ecd195'},{background:'transparent'}],{duration:1300});
+  }
+  test.onclick=()=>{testing=!testing;refresh()};
+  pin.onclick=()=>{if(save(key(),pin))refresh()};
+  prompt.onclick=()=>testing?reveal():locate();
+  $('#locate-line').onclick=locate;
+  all('[data-move]').forEach(b=>b.onclick=()=>{index=(index+Number(b.dataset.move)+picks.length)%picks.length;refresh()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&testing)reveal()});
+  $('.toc-links').addEventListener('click',reveal);
+  function restore(){
+    const n=Number(location.hash.match(/^#line-(\d+)$/)?.[1])-1;
+    if(picks[n]){index=n;requestAnimationFrame(()=>holder.scrollIntoView({block:'center'}))}
+    reveal();
+  }
+  addEventListener('hashchange',restore);
+  addEventListener('storage',refresh);addEventListener('pageshow',refresh);restore();
+})();
+</script></body></html>
